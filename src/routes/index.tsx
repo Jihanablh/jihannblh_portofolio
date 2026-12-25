@@ -11,7 +11,6 @@ import {
   GraduationCap,
   Briefcase,
   Users,
-  Building2,
   Sparkles,
   ExternalLink,
   ArrowUpRight,
@@ -206,25 +205,6 @@ const experiences: ExperienceItem[] = [
         file: "/certificates/HRN IEEE Jihan Nabilah Rahman.png",
         type: "Image",
       },
-    ],
-  },
-  {
-    role: "Public Relations Officer",
-    org: "Karang Taruna Cikoko",
-    period: "Jan 2025 - Present",
-    icon: Building2,
-    accent: "from-emerald-400/30 to-teal-500/10",
-    impact: [
-      "Planned and executed digital communication strategies and consistent visual branding across the organisation's public channels.",
-      "Managed external relations and led partnership negotiations with sponsors to support organisational programmes.",
-      "Handled communication issues and coordinated event publicity from planning through execution.",
-    ],
-    tags: [
-      "Public Relations",
-      "Branding",
-      "Stakeholder Management",
-      "Event Marketing",
-      "Crisis Communication",
     ],
   },
 ];
