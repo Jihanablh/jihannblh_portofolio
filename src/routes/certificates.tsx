@@ -7,7 +7,7 @@ export const Route = createFileRoute("/certificates")({
     pageHead(
       "certificates",
       "Certificates — Jihan Nabilah Rahman",
-      "Sertifikat Jihan Nabilah Rahman di bidang data analysis, business intelligence, data science, dan systems analysis.",
+      "Jihan Nabilah Rahman's certificates in data analysis, business intelligence, data science, and systems analysis.",
     ),
   component: CertificatesPage,
 });

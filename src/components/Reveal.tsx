@@ -6,10 +6,19 @@ const variants: Variants = {
   show: { opacity: 1, y: 0, transition: { duration: 0.3, ease: [0.22, 1, 0.36, 1] } },
 };
 
-export function Reveal({ children, delay = 0, className }: { children: ReactNode; delay?: number; className?: string }) {
+export function Reveal({
+  children,
+  delay = 0,
+  className,
+}: {
+  children: ReactNode;
+  delay?: number;
+  className?: string;
+}) {
   return (
     <motion.div
-      className={className}
+      // Phones and reduced-motion visitors get the content straight away.
+      className={`max-md:!transform-none max-md:!opacity-100 motion-reduce:!transform-none motion-reduce:!opacity-100 ${className ?? ""}`}
       initial="hidden"
       whileInView="show"
       viewport={{ once: true, margin: "-80px" }}

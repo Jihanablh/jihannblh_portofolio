@@ -33,6 +33,7 @@
   --color-magenta: var(--brand-magenta);
   --color-violet: var(--brand-violet);
   --color-lime: var(--brand-lime);
+  --color-hero-accent: var(--hero-accent);
   --font-display: var(--font-display);
   --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);
@@ -45,119 +46,91 @@
 
 :root {
   --radius: 1rem;
-  /* DARK (biru tua) — default */
-  --background: oklch(0.13 0.04 270);
-  --foreground: oklch(0.98 0.005 250);
-  --card: oklch(0.18 0.04 270 / 0.6);
-  --card-foreground: oklch(0.98 0.005 250);
-  --popover: oklch(0.16 0.04 270);
-  --popover-foreground: oklch(0.98 0.005 250);
-  --primary: oklch(0.82 0.18 200);
-  --primary-foreground: oklch(0.99 0.005 250);
-  --secondary: oklch(0.22 0.05 280);
-  --secondary-foreground: oklch(0.98 0.005 250);
-  --muted: oklch(0.2 0.03 270);
-  --muted-foreground: oklch(0.74 0.03 260);
-  --accent: oklch(0.7 0.25 330);
-  --accent-foreground: oklch(0.98 0.005 250);
+  /* DARK (black) — default */
+  --background: #000000;
+  --foreground: #fafafa;
+  --card: #0c0c0e;
+  --card-foreground: #fafafa;
+  --popover: #0c0c0e;
+  --popover-foreground: #fafafa;
+  --primary: #7aa7ff;
+  --primary-foreground: #0a0a0a;
+  --secondary: #17171a;
+  --secondary-foreground: #fafafa;
+  --muted: #17171a;
+  --muted-foreground: #a1a1aa;
+  --accent: #17171a;
+  --accent-foreground: #fafafa;
+  --border: rgb(255 255 255 / 0.12);
+  --input: rgb(255 255 255 / 0.12);
+  --ring: #8ab1ff;
+
+  /* One blue accent, taken from the bear; every brand token resolves to it. */
+  --brand-cyan: #8ab1ff;
+  --brand-magenta: #8ab1ff;
+  --brand-violet: #8ab1ff;
+  --brand-lime: #8ab1ff;
+  --hero-accent: #b5ceff;
+
+  --shadow-elevated: 0 30px 80px -20px rgb(0 0 0 / 0.6);
+
+  --surface-glass: rgb(255 255 255 / 0.07);
+  --surface-glass-strong: #0c0c0e;
+  --border-glass: rgb(255 255 255 / 0.12);
+  --border-glass-strong: rgb(255 255 255 / 0.14);
+  --grid-line: rgb(255 255 255 / 0.05);
+  --chip-bg: rgb(255 255 255 / 0.05);
+  --chip-bg-hover: rgb(255 255 255 / 0.12);
+  --surface-modal: #0a0a0c;
   --destructive: oklch(0.65 0.22 25);
-  --destructive-foreground: oklch(0.98 0.005 250);
-  --border: oklch(1 0 0 / 0.08);
-  --input: oklch(1 0 0 / 0.1);
-  --ring: oklch(0.82 0.18 200);
+  --destructive-foreground: #fafafa;
 
-  --brand-cyan: oklch(0.85 0.16 200);
-  --brand-magenta: oklch(0.72 0.26 330);
-  --brand-violet: oklch(0.68 0.22 290);
-  --brand-lime: oklch(0.88 0.2 140);
-
-  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-mono: "Inter", ui-sans-serif, system-ui, sans-serif;
 
-  --gradient-aurora: linear-gradient(
-    135deg,
-    oklch(0.85 0.16 200) 0%,
-    oklch(0.68 0.22 290) 45%,
-    oklch(0.72 0.26 330) 100%
-  );
-  --gradient-mesh:
-    radial-gradient(at 20% 20%, oklch(0.4 0.2 290 / 0.5) 0px, transparent 50%),
-    radial-gradient(at 80% 10%, oklch(0.4 0.22 330 / 0.4) 0px, transparent 50%),
-    radial-gradient(at 60% 80%, oklch(0.4 0.2 200 / 0.4) 0px, transparent 50%);
-  --shadow-glow-cyan: 0 0 60px -10px oklch(0.85 0.16 200 / 0.5);
-  --shadow-glow-magenta: 0 0 60px -10px oklch(0.72 0.26 330 / 0.45);
-  --shadow-elevated: 0 30px 80px -20px oklch(0 0 0 / 0.6);
-
-  /* Surface tokens used by glass/grid/chip utilities so they can be themed. */
-  --surface-glass: oklch(1 0 0 / 0.06);
-  --surface-glass-strong: oklch(0.18 0.04 270 / 0.72);
-  --border-glass: oklch(1 0 0 / 0.08);
-  --border-glass-strong: oklch(1 0 0 / 0.1);
-  --grid-line: oklch(1 0 0 / 0.04);
-  --chip-bg: oklch(1 0 0 / 0.05);
-  --chip-bg-hover: oklch(1 0 0 / 0.1);
-  --surface-modal: oklch(0.14 0.04 270 / 0.96);
+  --gradient-aurora: linear-gradient(#7aa7ff, #7aa7ff);
+  --shadow-glow-cyan: 0 0 #0000;
+  --shadow-glow-magenta: 0 0 #0000;
 }
 
-/* PINK MODE — soft, cute, but readable. Dark text on warm pink. */
-:root.theme-pink {
-  /* Deeper steps of the same gradient, so gradient text stays readable on pink. */
-  --gradient-aurora-text: linear-gradient(
-    135deg,
-    oklch(0.58 0.21 15) 0%,
-    oklch(0.52 0.24 350) 50%,
-    oklch(0.48 0.22 305) 100%
-  );
-  --background: oklch(0.96 0.04 350);
-  --foreground: oklch(0.22 0.06 340);
-  --card: oklch(1 0 0 / 0.7);
-  --card-foreground: oklch(0.22 0.06 340);
-  --popover: oklch(0.98 0.02 350);
-  --popover-foreground: oklch(0.22 0.06 340);
-  --primary: oklch(0.68 0.22 350);
-  --primary-foreground: oklch(0.2 0.05 340);
-  --secondary: oklch(0.92 0.06 350);
-  --secondary-foreground: oklch(0.22 0.06 340);
-  --muted: oklch(0.93 0.04 350);
-  --muted-foreground: oklch(0.42 0.08 340);
-  --accent: oklch(0.78 0.18 25);
-  --accent-foreground: oklch(0.22 0.06 340);
-  --border: oklch(0.22 0.06 340 / 0.14);
-  --input: oklch(0.22 0.06 340 / 0.12);
-  --ring: oklch(0.68 0.22 350);
+/* LIGHT (white) — same blue, one step deeper wherever it is used for text. */
+:root.theme-light {
+  --background: #ffffff;
+  --foreground: #0a0a0a;
+  --card: #ffffff;
+  --card-foreground: #0a0a0a;
+  --popover: #ffffff;
+  --popover-foreground: #0a0a0a;
+  --primary: #7aa7ff;
+  --primary-foreground: #0a0a0a;
+  --secondary: #f1f2f5;
+  --secondary-foreground: #0a0a0a;
+  --muted: #f1f2f5;
+  --muted-foreground: #5b5f6b;
+  --accent: #f1f2f5;
+  --accent-foreground: #0a0a0a;
+  --border: rgb(10 20 50 / 0.12);
+  --input: rgb(10 20 50 / 0.12);
+  --ring: #2459d8;
 
-  --brand-cyan: oklch(0.46 0.13 240);
-  --brand-magenta: oklch(0.52 0.22 350);
-  --brand-violet: oklch(0.55 0.22 300);
-  --brand-lime: oklch(0.42 0.12 150);
+  /* One blue accent, taken from the bear; every brand token resolves to it. */
+  --brand-cyan: #2459d8;
+  --brand-magenta: #2459d8;
+  --brand-violet: #2459d8;
+  --brand-lime: #2459d8;
+  --hero-accent: #17389f;
 
-  --gradient-aurora: linear-gradient(
-    135deg,
-    oklch(0.78 0.18 25) 0%,
-    oklch(0.7 0.22 350) 50%,
-    oklch(0.65 0.22 300) 100%
-  );
-  --gradient-mesh:
-    radial-gradient(
-      at 20% 20%,
-      oklch(0.85 0.12 350 / 0.6) 0px,
-      transparent 55%
-    ),
-    radial-gradient(at 80% 10%, oklch(0.88 0.1 25 / 0.55) 0px, transparent 55%),
-    radial-gradient(at 60% 85%, oklch(0.86 0.1 300 / 0.45) 0px, transparent 55%);
-  --shadow-glow-cyan: 0 0 60px -10px oklch(0.7 0.22 350 / 0.45);
-  --shadow-glow-magenta: 0 0 60px -10px oklch(0.78 0.18 25 / 0.4);
-  --shadow-elevated: 0 30px 80px -20px oklch(0.4 0.18 350 / 0.3);
+  --shadow-elevated: 0 24px 60px -24px rgb(20 40 90 / 0.22);
 
-  --surface-glass: oklch(1 0 0 / 0.55);
-  --surface-glass-strong: oklch(1 0 0 / 0.75);
-  --border-glass: oklch(0.22 0.06 340 / 0.12);
-  --border-glass-strong: oklch(0.22 0.06 340 / 0.18);
-  --grid-line: oklch(0.22 0.06 340 / 0.08);
-  --chip-bg: oklch(0.22 0.06 340 / 0.06);
-  --chip-bg-hover: oklch(0.22 0.06 340 / 0.12);
-  --surface-modal: oklch(0.98 0.02 350 / 0.96);
+  --surface-glass: rgb(244 246 251 / 0.9);
+  --surface-glass-strong: #ffffff;
+  --border-glass: rgb(10 20 50 / 0.12);
+  --border-glass-strong: rgb(10 20 50 / 0.12);
+  --grid-line: rgb(10 20 50 / 0.05);
+  --chip-bg: rgb(10 20 50 / 0.05);
+  --chip-bg-hover: rgb(10 20 50 / 0.12);
+  --surface-modal: #ffffff;
 }
 
 @keyframes float {
@@ -215,8 +188,6 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
-    background-image: var(--gradient-mesh);
-    background-attachment: fixed;
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
   }
@@ -230,10 +201,7 @@
 }
 
 @utility text-aurora {
-  background: var(--gradient-aurora-text, var(--gradient-aurora));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--brand-cyan);
 }
 
 @utility glass {

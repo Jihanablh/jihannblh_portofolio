@@ -7,7 +7,7 @@ export const Route = createFileRoute("/experience")({
     pageHead(
       "experience",
       "Experience — Jihan Nabilah Rahman",
-      "Pengalaman Jihan Nabilah Rahman sebagai IT Business Analyst, Junior Data Analyst, Teaching Assistant, dan staf HR IEEE Student Branch.",
+      "Jihan Nabilah Rahman's experience as an IT Business Analyst Intern, Junior Data Analyst, Teaching Assistant, and IEEE Student Branch HR staff.",
     ),
   component: ExperiencePage,
 });

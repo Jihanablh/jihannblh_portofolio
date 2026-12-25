@@ -7,7 +7,7 @@ export const Route = createFileRoute("/projects")({
     pageHead(
       "projects",
       "Projects — Jihan Nabilah Rahman",
-      "Kumpulan project dan case study Jihan Nabilah Rahman: data analytics, business intelligence, text mining, WebGIS, dan business analysis.",
+      "Projects and case studies by Jihan Nabilah Rahman: data analytics, business intelligence, text mining, WebGIS, and business analysis.",
     ),
   component: ProjectsPage,
 });

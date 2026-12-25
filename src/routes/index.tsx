@@ -12,7 +12,7 @@ const personJsonLd = {
     name: "Jihan Nabilah Rahman",
     url: siteUrl,
     description:
-      "Mahasiswa Sistem Informasi Universitas Bakrie dengan fokus Data Analytics dan Business Analysis.",
+      "Information Systems student at Universitas Bakrie focused on Data Analytics, Business Intelligence, and Business Analysis.",
     affiliation: {
       "@type": "CollegeOrUniversity",
       name: "Universitas Bakrie",
@@ -28,7 +28,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Portfolio Jihan Nabilah Rahman, mahasiswa Sistem Informasi Universitas Bakrie: Data Analytics, BI Dashboards, GIS, dan People Analytics.",
+          "Portfolio of Jihan Nabilah Rahman, Information Systems student at Universitas Bakrie: Data Analytics, Business Intelligence, Business Analysis, and GIS.",
       },
       {
         property: "og:title",
@@ -36,7 +36,7 @@ export const Route = createFileRoute("/")({
       },
       {
         property: "og:description",
-        content: "Portfolio 3D interaktif dengan dashboard BI, WebGIS, dan studi kasus analitik.",
+        content: "Interactive 3D portfolio with BI dashboards, WebGIS, and analytics case studies.",
       },
       { property: "og:url", content: siteUrl },
     ],

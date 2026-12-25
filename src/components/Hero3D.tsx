@@ -2,7 +2,7 @@ import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 
-export type Hero3DTheme = "dark" | "pink";
+export type Hero3DTheme = "dark" | "light";
 
 type Palette = {
   bg: string;
@@ -19,42 +19,42 @@ type Palette = {
 };
 
 const PALETTES: Record<Hero3DTheme, Palette> = {
-  pink: {
-    bg: "#fdeaf3",
-    body: "#ffb6d5",
-    bodyEmissive: "#ff8fbf",
-    cheek: "#ff5c9a",
-    eye: "#3a2a3f",
-    cloud: "#fff8f0",
-    sparkle: "#fff4e0",
-    heart: "#ff6b9d",
-    light1: "#cdb6ff",
-    light2: "#ffd6c2",
-    orbit: {
-      star: "#cdb6ff",
-      torus: "#b8f2e6",
-      sphere: "#ffd6c2",
-      capsule: "#ff8fbf",
-      starAlt: "#fff4e0",
-    },
-  },
-  dark: {
-    bg: "#0b1024",
+  light: {
+    bg: "#ffffff",
     body: "#7aa7ff",
     bodyEmissive: "#4f7cff",
     cheek: "#ff7aa8",
-    eye: "#0a0f24",
-    cloud: "#1a2150",
-    sparkle: "#cfe0ff",
-    heart: "#f472b6",
-    light1: "#22d3ee",
-    light2: "#a78bfa",
+    eye: "#050914",
+    cloud: "#e9ecf2",
+    sparkle: "#c3cfe6",
+    heart: "#7aa7ff",
+    light1: "#ffffff",
+    light2: "#dfe9ff",
     orbit: {
-      star: "#a78bfa",
-      torus: "#22d3ee",
-      sphere: "#f0abfc",
-      capsule: "#60a5fa",
-      starAlt: "#fde68a",
+      star: "#8db3f5",
+      torus: "#c3d0e8",
+      sphere: "#a9c4f7",
+      capsule: "#5b8cf5",
+      starAlt: "#b9c8e6",
+    },
+  },
+  dark: {
+    bg: "#000000",
+    body: "#7aa7ff",
+    bodyEmissive: "#4f7cff",
+    cheek: "#ff7aa8",
+    eye: "#050914",
+    cloud: "#0c0d12",
+    sparkle: "#dfe6f5",
+    heart: "#7aa7ff",
+    light1: "#ffffff",
+    light2: "#cfe0ff",
+    orbit: {
+      star: "#7aa7e8",
+      torus: "#aebfdd",
+      sphere: "#8fb2f0",
+      capsule: "#4a7df0",
+      starAlt: "#9fb4dc",
     },
   },
 };
@@ -144,11 +144,11 @@ function Blob({ palette }: { palette: Palette }) {
       </mesh>
 
       {/* Blush */}
-      <mesh position={[-0.58, -0.02, 0.95]}>
+      <mesh position={[-0.6, -0.02, 1.05]} rotation={[0, -0.52, 0]}>
         <circleGeometry args={[0.16, 32]} />
         <meshBasicMaterial color={palette.cheek} transparent opacity={0.65} />
       </mesh>
-      <mesh position={[0.58, -0.02, 0.95]}>
+      <mesh position={[0.6, -0.02, 1.05]} rotation={[0, 0.52, 0]}>
         <circleGeometry args={[0.16, 32]} />
         <meshBasicMaterial color={palette.cheek} transparent opacity={0.65} />
       </mesh>
@@ -184,7 +184,7 @@ function Blob({ palette }: { palette: Palette }) {
       </group>
 
       {/* Happy smile */}
-      <mesh position={[0, -0.08, 1.04]} rotation={[0.1, 0, 0]}>
+      <mesh position={[0, 0.02, 1.2]} rotation={[0.05, 0, Math.PI]}>
         <torusGeometry args={[0.1, 0.02, 12, 24, Math.PI]} />
         <meshBasicMaterial color={palette.eye} />
       </mesh>
@@ -368,6 +368,8 @@ function CameraRig() {
 }
 
 function Scene({ palette }: { palette: Palette }) {
+  // Shrink the bear on narrow screens so its face is never cropped.
+  const bearScale = useThree((s) => Math.min(1, s.viewport.width / 2.9));
   return (
     <>
       <color attach="background" args={[palette.bg]} />
@@ -382,7 +384,9 @@ function Scene({ palette }: { palette: Palette }) {
       <Sparkles color={palette.sparkle} />
       <FluffyCloud color={palette.cloud} />
       <FloatingHearts color={palette.heart} />
-      <Blob palette={palette} />
+      <group scale={bearScale}>
+        <Blob palette={palette} />
+      </group>
 
       <CuteOrbit radius={2.3} speed={0.65} y={0.45} color={palette.orbit.star} shape="star" size={0.18} />
       <CuteOrbit radius={2.6} speed={-0.5} y={-0.1} color={palette.orbit.torus} shape="torus" size={0.2} offset={1.5} />
