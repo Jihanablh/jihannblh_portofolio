@@ -1147,11 +1147,11 @@ function Hero({ theme }: { theme: ThemeMode }) {
           transition={{ duration: 0.8, delay: 0.25 }}
           className="mx-auto mt-6 max-w-2xl text-base text-muted-foreground sm:text-lg"
         >
-          Mahasiswa Sistem Informasi yang mengubah data kompleks jadi keputusan
-          bisnis cerdas — lewat
+          Mahasiswa Sistem Informasi yang mengolah data menjadi insight untuk
+          mendukung keputusan bisnis. Fokus saya di
           <span className="text-foreground"> Data Analytics</span>,
           <span className="text-foreground"> Business Intelligence</span>, dan
-          <span className="text-foreground"> UI/UX Thinking</span>.
+          <span className="text-foreground"> Business Analysis</span>.
         </motion.p>
 
         <motion.div
@@ -1307,7 +1307,7 @@ function About() {
                   "Data Analysis",
                   "Business Intelligence",
                   "People Analytics",
-                  "UI/UX Thinking",
+                  "Business Analysis",
                 ].map((t) => (
                   <span
                     key={t}
