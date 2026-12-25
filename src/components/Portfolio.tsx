@@ -27,6 +27,7 @@ import {
   AppWindow,
   Bot,
   Check,
+  ChevronDown,
   Copy,
   FileSpreadsheet,
   Globe,
@@ -38,7 +39,7 @@ import {
   BookOpen,
   Sun,
 } from "lucide-react";
-import Hero3D, { type Hero3DTheme } from "@/components/Hero3D";
+import Hero3D, { WavingBear, type Hero3DTheme } from "@/components/Hero3D";
 import { Reveal } from "@/components/Reveal";
 import { ProjectModal } from "@/components/ProjectModal";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
@@ -1223,17 +1224,10 @@ const aboutFacts = [
 
 function About() {
   return (
-    <section id="about" className="relative scroll-mt-16 px-6 py-20 sm:py-24">
+    <section id="about" className="relative scroll-mt-16 overflow-x-clip px-6 py-20 sm:py-24">
       <div className="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-[0.8fr_1fr] md:gap-16">
         <Reveal>
-          <img
-            src="/bear-chart.webp"
-            alt="Blue 3D bear holding a bar chart"
-            width={900}
-            height={976}
-            loading="lazy"
-            className="mx-auto w-full max-w-[320px] md:max-w-none"
-          />
+          <WavingBear className="mx-auto w-full max-w-[280px] md:max-w-none" />
         </Reveal>
         <Reveal>
           <Eyebrow>About Me</Eyebrow>
@@ -1349,16 +1343,33 @@ function CertificateThumbnail({ certificate }: { certificate: CertificateItem })
   );
 }
 
+const visibleImpact = 2;
+
 function ImpactList({ items }: { items: string[] }) {
+  const [expanded, setExpanded] = useState(false);
+  const hidden = items.length - visibleImpact;
   return (
-    <ul className="relative mt-5 space-y-3">
-      {items.map((line) => (
-        <li key={line} className="flex gap-3 leading-relaxed text-foreground/85">
-          <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan" />
-          {line}
-        </li>
-      ))}
-    </ul>
+    <div className="relative mt-5">
+      <ul className="space-y-3">
+        {(expanded ? items : items.slice(0, visibleImpact)).map((line) => (
+          <li key={line} className="flex gap-3 leading-relaxed text-foreground/85">
+            <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan" />
+            {line}
+          </li>
+        ))}
+      </ul>
+      {hidden > 0 && (
+        <button
+          type="button"
+          aria-expanded={expanded}
+          onClick={() => setExpanded((v) => !v)}
+          className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-cyan hover:underline"
+        >
+          {expanded ? "Show less" : `Show ${hidden} more ${hidden === 1 ? "point" : "points"}`}
+          <ChevronDown className={`h-4 w-4 transition-transform ${expanded ? "rotate-180" : ""}`} />
+        </button>
+      )}
+    </div>
   );
 }
 
@@ -1415,19 +1426,7 @@ export function ExperiencePage() {
                         <experience.icon className="h-6 w-6 shrink-0 text-foreground/40 md:hidden" />
                       </div>
 
-                      <ImpactList items={experience.impact.slice(0, 2)} />
-                      {experience.impact.length > 2 && (
-                        <details className="group/more relative mt-4">
-                          <summary className="cursor-pointer text-sm font-medium text-cyan">
-                            <span className="group-open/more:hidden">
-                              Show {experience.impact.length - 2} more{" "}
-                              {experience.impact.length === 3 ? "point" : "points"}
-                            </span>
-                            <span className="hidden group-open/more:inline">Show less</span>
-                          </summary>
-                          <ImpactList items={experience.impact.slice(2)} />
-                        </details>
-                      )}
+                      <ImpactList items={experience.impact} />
 
                       <div className="relative mt-5 flex flex-wrap gap-1.5">
                         {experience.tags.slice(0, 4).map((tag) => (
@@ -1722,7 +1721,6 @@ function ProjectCard({ p, onOpen }: { p: Project; onOpen: () => void }) {
       <button onClick={onOpen} className="block w-full text-left">
         <div className="relative aspect-[16/10] overflow-hidden">
           <ProjectVisual p={p} />
-          <div className="absolute inset-0 bg-gradient-to-t from-background/60 via-transparent to-transparent" />
           <div className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-border bg-background/90 px-3 py-1.5 text-[13px] font-medium">
             <p.icon className="h-3 w-3 text-cyan" /> {p.category}
           </div>
@@ -1806,7 +1804,6 @@ function Projects({ onOpen }: { onOpen: (p: Project) => void }) {
                   className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                   loading="lazy"
                 />
-                <div className="absolute inset-0 bg-gradient-to-r from-background/80 via-background/0 to-background/0" />
               </button>
               <div className="relative p-8 md:p-12">
                 <div className="inline-flex items-center gap-2 rounded-full bg-cyan/10 px-3 py-1 text-[13px] font-medium text-cyan">

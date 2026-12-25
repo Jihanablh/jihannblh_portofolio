@@ -1,5 +1,7 @@
-import { Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { RoundedBox } from "@react-three/drei";
+import { useInView } from "framer-motion";
 import * as THREE from "three";
 
 export type Hero3DTheme = "dark" | "light";
@@ -59,7 +61,8 @@ const PALETTES: Record<Hero3DTheme, Palette> = {
   },
 };
 
-function Blob({ palette }: { palette: Palette }) {
+// Children replace the default waving arms and move along with the body.
+function Blob({ palette, children }: { palette: Palette; children?: ReactNode }) {
   const group = useRef<THREE.Group>(null);
   const body = useRef<THREE.Mesh>(null);
   const leftEye = useRef<THREE.Group>(null);
@@ -73,6 +76,8 @@ function Blob({ palette }: { palette: Palette }) {
     const t = s.clock.elapsedTime;
     const blink = blinkRef.current;
 
+    // The clock restarts whenever the canvas scrolls back into view.
+    if (blink.next - t > 6) blink.next = t + 2.5;
     if (t > blink.next) {
       blink.closing = true;
       blink.t = 0;
@@ -86,7 +91,8 @@ function Blob({ palette }: { palette: Palette }) {
 
     if (group.current) {
       group.current.position.y = Math.sin(t * 1.4) * 0.18 + Math.sin(t * 2.8) * 0.04;
-      group.current.rotation.y = Math.sin(t * 0.55) * 0.3;
+      // Sway less while holding something, so it stays readable.
+      group.current.rotation.y = Math.sin(t * 0.55) * (children ? 0.14 : 0.3);
       group.current.rotation.z = Math.sin(t * 0.85) * 0.06;
     }
     if (body.current) {
@@ -189,25 +195,29 @@ function Blob({ palette }: { palette: Palette }) {
         <meshBasicMaterial color={palette.eye} />
       </mesh>
 
-      {/* Waving arms */}
-      <group ref={leftArm} position={[-1.05, -0.1, 0.2]}>
-        <mesh position={[0, -0.22, 0]}>
-          <capsuleGeometry args={[0.1, 0.28, 8, 16]} />
-          <meshStandardMaterial color={palette.body} roughness={0.35} emissive={palette.bodyEmissive} emissiveIntensity={0.08} />
-        </mesh>
-      </group>
-      <group ref={rightArm} position={[1.05, -0.1, 0.2]}>
-        <mesh position={[0, -0.22, 0]}>
-          <capsuleGeometry args={[0.1, 0.28, 8, 16]} />
-          <meshStandardMaterial color={palette.body} roughness={0.35} emissive={palette.bodyEmissive} emissiveIntensity={0.08} />
-        </mesh>
-      </group>
+      {children ?? (
+        <>
+          {/* Waving arms */}
+          <group ref={leftArm} position={[-1.05, -0.1, 0.2]}>
+            <mesh position={[0, -0.22, 0]}>
+              <capsuleGeometry args={[0.1, 0.28, 8, 16]} />
+              <meshStandardMaterial color={palette.body} roughness={0.35} emissive={palette.bodyEmissive} emissiveIntensity={0.08} />
+            </mesh>
+          </group>
+          <group ref={rightArm} position={[1.05, -0.1, 0.2]}>
+            <mesh position={[0, -0.22, 0]}>
+              <capsuleGeometry args={[0.1, 0.28, 8, 16]} />
+              <meshStandardMaterial color={palette.body} roughness={0.35} emissive={palette.bodyEmissive} emissiveIntensity={0.08} />
+            </mesh>
+          </group>
 
-      {/* Sparkle on head */}
-      <mesh position={[0.55, 1.05, 0.55]}>
-        <octahedronGeometry args={[0.08, 0]} />
-        <meshStandardMaterial color={palette.sparkle} emissive={palette.sparkle} emissiveIntensity={1} />
-      </mesh>
+          {/* Sparkle on head */}
+          <mesh position={[0.55, 1.05, 0.55]}>
+            <octahedronGeometry args={[0.08, 0]} />
+            <meshStandardMaterial color={palette.sparkle} emissive={palette.sparkle} emissiveIntensity={1} />
+          </mesh>
+        </>
+      )}
     </group>
   );
 }
@@ -400,9 +410,134 @@ function Scene({ palette }: { palette: Palette }) {
   );
 }
 
+const CHART_BARS = [0.22, 0.34, 0.29, 0.45, 0.58];
+const WAVE_LOOP = 6;
+
+function PaintedArm({ palette }: { palette: Palette }) {
+  return (
+    <mesh>
+      <capsuleGeometry args={[0.13, 0.3, 12, 24]} />
+      <meshStandardMaterial
+        color={palette.body}
+        roughness={0.35}
+        emissive={palette.bodyEmissive}
+        emissiveIntensity={0.1}
+      />
+    </mesh>
+  );
+}
+
+/** Holds the chart with both arms, then lifts one arm to wave and puts it back. */
+function ChartAndWave({ palette }: { palette: Palette }) {
+  const arm = useRef<THREE.Group>(null);
+  useFrame((s) => {
+    if (!arm.current) return;
+    const t = s.clock.elapsedTime % WAVE_LOOP;
+    const { smoothstep, lerp } = THREE.MathUtils;
+    const lift = smoothstep(t, 0.8, 1.5) - smoothstep(t, 4.5, 5.2);
+    // Angle from straight up while waving; the arm swings around the shoulder.
+    const angle = 0.72 + Math.sin((t - 1.5) * 8) * 0.38 * lift;
+    arm.current.position.set(
+      lerp(0.8, 0.98 + Math.sin(angle) * 0.32, lift),
+      lerp(-0.7, -0.12 + Math.cos(angle) * 0.32, lift),
+      lerp(1.35, 0.5, lift),
+    );
+    arm.current.rotation.z = lerp(0.95, -angle, lift);
+  });
+
+  return (
+    <>
+      <group position={[0, -0.72, 1.25]}>
+        <RoundedBox args={[1.5, 0.9, 0.08]} radius={0.04} smoothness={4}>
+          <meshStandardMaterial color="#0b1f55" roughness={0.6} />
+        </RoundedBox>
+        {CHART_BARS.map((height, i) => (
+          <RoundedBox
+            key={height}
+            args={[0.18, height, 0.05]}
+            radius={0.024}
+            smoothness={4}
+            position={[-0.48 + i * 0.24, -0.33 + height / 2, 0.06]}
+          >
+            <meshStandardMaterial
+              color={i === CHART_BARS.length - 1 ? "#f4f6fb" : palette.body}
+              roughness={0.5}
+            />
+          </RoundedBox>
+        ))}
+      </group>
+      <group position={[-0.8, -0.7, 1.35]} rotation={[0, 0, -0.95]}>
+        <PaintedArm palette={palette} />
+      </group>
+      <group ref={arm} position={[0.8, -0.7, 1.35]} rotation={[0, 0, 0.95]}>
+        <PaintedArm palette={palette} />
+      </group>
+    </>
+  );
+}
+
+/** About Me bear. The still image covers loading, reduced motion, and missing WebGL. */
+export function WavingBear({ className = "" }: { className?: string }) {
+  const box = useRef<HTMLDivElement>(null);
+  const inView = useInView(box);
+  const [animate, setAnimate] = useState(false);
+  const [ready, setReady] = useState(false);
+  const palette = PALETTES.dark;
+
+  useEffect(() => {
+    if (inView && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) setAnimate(true);
+  }, [inView]);
+
+  const still = (
+    <img
+      src="/bear-chart.webp"
+      alt=""
+      width={1000}
+      height={1000}
+      loading="lazy"
+      className="absolute inset-0 h-full w-full"
+    />
+  );
+
+  return (
+    <div
+      ref={box}
+      role="img"
+      aria-label="Blue 3D bear holding a bar chart and waving"
+      className={`relative aspect-square ${className}`}
+    >
+      {/* Extra room around the bear so the raised arm is never cropped. */}
+      <div className="absolute -inset-[12%]">
+        {!ready && still}
+        {animate && (
+          <Canvas
+            camera={{ position: [0, 0, 7], fov: 28 }}
+            dpr={[1, 1.8]}
+            gl={{ antialias: true, alpha: true }}
+            frameloop={inView ? "always" : "never"}
+            fallback={still}
+            onCreated={() => setReady(true)}
+            className="!absolute inset-0"
+          >
+            <ambientLight intensity={0.9} />
+            <directionalLight position={[3, 5, 4]} intensity={1.2} />
+            <pointLight position={[-3, 2, 2]} intensity={1.4} color={palette.light1} />
+            <pointLight position={[3, -1, 2]} intensity={1.1} color={palette.light2} />
+            <Blob palette={palette}>
+              <ChartAndWave palette={palette} />
+            </Blob>
+          </Canvas>
+        )}
+      </div>
+    </div>
+  );
+}
+
 export default function Hero3D({ theme = "dark" }: { theme?: Hero3DTheme }) {
   const [mounted, setMounted] = useState(false);
   const [reduced, setReduced] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+  const inView = useInView(box);
   const palette = PALETTES[theme];
 
   useEffect(() => {
@@ -414,9 +549,7 @@ export default function Hero3D({ theme = "dark" }: { theme?: Hero3DTheme }) {
     return () => media.removeEventListener("change", onChange);
   }, []);
 
-  if (!mounted) return <div className="absolute inset-0" />;
-
-  if (reduced) {
+  if (mounted && reduced) {
     return (
       <div className="absolute inset-0 flex items-center justify-center" style={{ background: palette.bg }}>
         <div className="h-72 w-72 rounded-full" style={{ background: palette.body, opacity: 0.6, filter: "blur(40px)" }} />
@@ -425,16 +558,21 @@ export default function Hero3D({ theme = "dark" }: { theme?: Hero3DTheme }) {
   }
 
   return (
-    <Canvas
-      key={theme}
-      camera={{ position: [0, 0.3, 5], fov: 48 }}
-      dpr={[1, 1.8]}
-      gl={{ antialias: true, alpha: false, powerPreference: "high-performance" }}
-      className="!absolute inset-0"
-    >
-      <Suspense fallback={null}>
-        <Scene palette={palette} />
-      </Suspense>
-    </Canvas>
+    <div ref={box} className="absolute inset-0">
+      {mounted && (
+        <Canvas
+          key={theme}
+          camera={{ position: [0, 0.3, 5], fov: 48 }}
+          dpr={[1, 1.8]}
+          gl={{ antialias: true, alpha: false, powerPreference: "high-performance" }}
+          frameloop={inView ? "always" : "never"}
+          className="!absolute inset-0"
+        >
+          <Suspense fallback={null}>
+            <Scene palette={palette} />
+          </Suspense>
+        </Canvas>
+      )}
+    </div>
   );
 }
