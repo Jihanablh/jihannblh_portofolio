@@ -37,12 +37,16 @@ import {
   Workflow,
   Award,
   BookOpen,
+  Building2,
+  CalendarDays,
   Sun,
 } from "lucide-react";
 import Hero3D, { WavingBear, type Hero3DTheme } from "@/components/Hero3D";
 import { Reveal } from "@/components/Reveal";
 import { ProjectModal } from "@/components/ProjectModal";
-import { Dialog, DialogContent } from "@/components/ui/dialog";
+import { ChipList, DetailDialog } from "@/components/DetailDialog";
+import { ImageStage } from "@/components/ImageStage";
+import { DialogTitle } from "@/components/ui/dialog";
 import { brandIcons } from "@/data/brandIcons";
 import { projectLinkLabel, projects, type Project, type ProjectGroup } from "@/data/projects";
 
@@ -1274,61 +1278,70 @@ function DocumentViewer({
   document: PortfolioDocument | null;
   onClose: () => void;
 }) {
+  if (!document) return null;
+  // Documents opened from Experience reuse the matching certificate's details.
+  const certificate = certifications.find((c) => c.images[0] === document.images[0]);
+  const title = certificate?.title ?? document.title;
+  const facts = certificate && [
+    { label: "Issued by", value: certificate.issuer, icon: Building2 },
+    { label: "Date", value: certificate.period, icon: CalendarDays },
+    { label: "Credential", value: certificate.credential, icon: BadgeCheck },
+  ];
+  const images = document.images.map((src, i) => ({
+    src,
+    alt: document.images.length > 1 ? `${title}, page ${i + 1}` : title,
+    caption: `Page ${i + 1}`,
+  }));
+
   return (
-    <Dialog open={Boolean(document)} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent
-        className="h-[90vh] max-w-6xl overflow-hidden border-[var(--border-glass-strong)] bg-[var(--surface-modal)] p-0 backdrop-blur-2xl [&>button]:hidden"
-        onOpenAutoFocus={(event) => event.preventDefault()}
+    <DetailDialog
+      open
+      onClose={onClose}
+      icon={BadgeCheck}
+      label={certificate?.category ?? "Certificate"}
+      width={certificate ? "max-w-6xl" : "max-w-4xl"}
+    >
+      <div
+        className={`grid gap-8 p-6 sm:p-8 ${certificate ? "lg:grid-cols-[1.55fr_1fr] lg:gap-10" : ""}`}
       >
-        {document && (
-          <div className="flex h-full min-h-0 flex-col">
-            <div className="flex shrink-0 items-center justify-between gap-4 border-b border-border/60 px-5 py-4 sm:px-6">
-              <div className="min-w-0">
-                <div className="text-[13px] font-mono uppercase tracking-widest text-muted-foreground">
-                  Certificate
-                </div>
-                <h3 className="mt-1 truncate font-display text-lg font-semibold sm:text-xl">
-                  {document.title}
-                </h3>
-              </div>
-              <button
-                type="button"
-                onClick={onClose}
-                aria-label="Close preview"
-                className="grid h-10 w-10 shrink-0 place-items-center rounded-full glass transition-transform hover:scale-105 hover:bg-foreground/10"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-
-            <div className="min-h-0 flex-1 overflow-y-auto bg-black/20 p-3 sm:p-5">
-              {document.images.map((src, i) => (
-                <img
-                  key={src}
-                  src={src}
-                  alt={
-                    document.images.length > 1 ? `${document.title}, page ${i + 1}` : document.title
-                  }
-                  className={`w-full rounded-2xl object-contain ${
-                    document.images.length > 1 ? "mb-4 h-auto" : "h-full"
-                  }`}
-                />
-              ))}
-            </div>
-
-            <div className="flex shrink-0 flex-wrap items-center justify-end gap-2 border-t border-border/60 px-5 py-3 sm:px-6">
-              <button
-                type="button"
-                onClick={onClose}
-                className="inline-flex items-center gap-2 rounded-full bg-[image:var(--gradient-aurora)] px-4 py-2 text-[13px] font-semibold text-neutral-950 shadow-[var(--shadow-glow-cyan)] transition-transform hover:scale-105"
-              >
-                Close
-              </button>
-            </div>
-          </div>
-        )}
-      </DialogContent>
-    </Dialog>
+        <ImageStage key={document.images[0]} images={images} aspect="aspect-[17/12]" />
+        <div className={certificate ? "" : "order-first"}>
+          <DialogTitle className="font-display text-2xl font-bold leading-tight tracking-tight sm:text-3xl">
+            {title}
+          </DialogTitle>
+          {certificate && facts && (
+            <>
+              <p className="mt-3 leading-relaxed text-foreground/80">{certificate.summary}</p>
+              <dl className="mt-6 space-y-4 border-y border-border py-6">
+                {facts.map((fact) => (
+                  <div key={fact.label} className="flex gap-3">
+                    <fact.icon className="mt-0.5 h-5 w-5 shrink-0 text-cyan" />
+                    <div className="min-w-0">
+                      <dt className="text-[13px] text-muted-foreground">{fact.label}</dt>
+                      <dd className="break-words font-medium leading-snug">{fact.value}</dd>
+                    </div>
+                  </div>
+                ))}
+              </dl>
+              <h3 className="mt-6 font-display font-semibold">Highlights</h3>
+              <ul className="mt-3 space-y-2.5">
+                {certificate.highlights.map((item) => (
+                  <li
+                    key={item}
+                    className="flex gap-3 text-[15px] leading-relaxed text-foreground/80"
+                  >
+                    <Check className="mt-1 h-4 w-4 shrink-0 text-cyan" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <h3 className="mb-3 mt-6 font-display font-semibold">Skills</h3>
+              <ChipList items={certificate.skills} />
+            </>
+          )}
+        </div>
+      </div>
+    </DetailDialog>
   );
 }
 

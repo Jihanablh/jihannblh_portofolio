@@ -1,30 +1,36 @@
-import { useEffect, useMemo, useState } from "react";
-import { Dialog, DialogContent } from "@/components/ui/dialog";
+import type { ReactNode } from "react";
+import { ExternalLink, Lightbulb, TrendingUp } from "lucide-react";
+import { ChipList, DetailDialog } from "@/components/DetailDialog";
+import { ImageStage } from "@/components/ImageStage";
+import { DialogTitle } from "@/components/ui/dialog";
 import { projectLinkLabel, type Project } from "@/data/projects";
-import {
-  X,
-  ExternalLink,
-  Target,
-  Database,
-  Workflow,
-  Lightbulb,
-  TrendingUp,
-  Wrench,
-  AlertCircle,
-  CheckCircle2,
-} from "lucide-react";
 
-const sections = [
-  { key: "problem", label: "Business Problem", icon: AlertCircle, color: "text-magenta" },
-  { key: "objective", label: "Objective", icon: Target, color: "text-cyan" },
-  { key: "data", label: "Data / Requirement", icon: Database, color: "text-violet" },
-  { key: "approach", label: "Analytical Approach", icon: Workflow, color: "text-cyan" },
-  { key: "insight", label: "Insight", icon: Lightbulb, color: "text-lime" },
-  { key: "recommendation", label: "Recommendation", icon: CheckCircle2, color: "text-cyan" },
-  { key: "impact", label: "Result & Impact", icon: TrendingUp, color: "text-magenta" },
-] as const;
+function Section({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section>
+      <h3 className="font-display text-lg font-semibold">{title}</h3>
+      <div className="mt-2 leading-relaxed text-foreground/80">{children}</div>
+    </section>
+  );
+}
 
-const toAssetPath = (src: string) => (src.startsWith("http") ? src : encodeURI(src));
+/** Approaches written as "step → step → step" read better as a numbered list. */
+function Approach({ text }: { text: string }) {
+  const steps = text.split("→").map((step) => step.trim());
+  if (steps.length === 1) return <p>{text}</p>;
+  return (
+    <ol className="space-y-3 pt-1">
+      {steps.map((step, i) => (
+        <li key={step} className="flex gap-3">
+          <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-cyan/15 text-[13px] font-semibold tabular-nums text-cyan">
+            {i + 1}
+          </span>
+          <span>{step.charAt(0).toUpperCase() + step.slice(1)}</span>
+        </li>
+      ))}
+    </ol>
+  );
+}
 
 export function ProjectModal({
   project,
@@ -35,172 +41,92 @@ export function ProjectModal({
   open: boolean;
   onClose: () => void;
 }) {
-  const [activeImage, setActiveImage] = useState(0);
-  const [isImageHovered, setIsImageHovered] = useState(false);
-
-  const heroImages = useMemo(() => {
-    if (!project) return [];
-
-    const images = [
-      ...(project.image
-        ? [{ src: project.image, alt: project.title, caption: project.title }]
-        : []),
-      ...(project.gallery ?? []),
-    ];
-
-    return images.filter(
-      (image, index, allImages) =>
-        allImages.findIndex((item) => item.src === image.src) === index,
-    );
-  }, [project]);
-
-  useEffect(() => {
-    setActiveImage(0);
-    setIsImageHovered(false);
-  }, [project?.slug, open]);
-
-  useEffect(() => {
-    if (!open || isImageHovered || heroImages.length <= 1) return;
-
-    const interval = window.setInterval(() => {
-      setActiveImage((current) => (current + 1) % heroImages.length);
-    }, 3500);
-
-    return () => window.clearInterval(interval);
-  }, [open, isImageHovered, heroImages.length, project?.slug]);
-
   if (!project) return null;
   const cs = project.caseStudy;
+  const images = [
+    ...(project.image ? [{ src: project.image, alt: project.title, caption: project.title }] : []),
+    ...(project.gallery ?? []),
+  ];
 
   return (
-    <Dialog open={open} onOpenChange={(value) => !value && onClose()}>
-      <DialogContent
-        className="max-w-4xl max-h-[90vh] overflow-hidden border-[var(--border-glass-strong)] bg-[var(--surface-modal)] p-0 backdrop-blur-2xl [&>button]:hidden"
-        onOpenAutoFocus={(event) => event.preventDefault()}
-      >
-        <div className="relative max-h-[90vh] overflow-y-auto">
-          <div
-            className="relative h-56 overflow-hidden sm:h-72"
-            onMouseEnter={() => setIsImageHovered(true)}
-            onMouseLeave={() => setIsImageHovered(false)}
-          >
-            {heroImages.map((image, index) => (
-              <img
-                key={`${project.slug}-${image.src}`}
-                src={toAssetPath(image.src)}
-                alt={image.alt}
-                loading={index === 0 ? "eager" : "lazy"}
-                className={`absolute inset-0 h-full w-full object-cover transition-all duration-700 ease-out ${
-                  index === activeImage
-                    ? "scale-100 opacity-100"
-                    : "pointer-events-none scale-[1.03] opacity-0"
-                }`}
-              />
-            ))}
-
-            <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent" />
-
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label="Close"
-              className="absolute right-4 top-4 z-20 grid h-9 w-9 place-items-center rounded-full glass-strong text-foreground transition-transform hover:scale-105"
+    <DetailDialog
+      open={open}
+      onClose={onClose}
+      icon={project.icon}
+      label={project.category}
+      width="max-w-5xl"
+    >
+      <div className="p-6 sm:p-8">
+        <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between md:gap-10">
+          <div className="max-w-2xl">
+            <DialogTitle className="font-display text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
+              {project.title}
+            </DialogTitle>
+            <p className="mt-3 leading-relaxed text-muted-foreground">{project.desc}</p>
+          </div>
+          {project.live && (
+            <a
+              href={project.live}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex shrink-0 items-center gap-2 self-start rounded-full bg-[image:var(--gradient-aurora)] px-5 py-2.5 text-sm font-semibold text-neutral-950 transition-transform hover:scale-[1.03] md:self-auto"
             >
-              <X className="h-4 w-4" />
-            </button>
-
-            <div className="absolute bottom-0 left-0 right-0 z-10 p-6 sm:p-8">
-              <div className="inline-flex items-center gap-2 rounded-full glass px-3 py-1 text-[13px]">
-                <project.icon className="h-3 w-3 text-cyan" /> {project.category}
-              </div>
-              <h2 className="mt-3 max-w-3xl font-display text-2xl font-bold sm:text-4xl">
-                {project.title}
-              </h2>
-
-              {heroImages.length > 1 && (
-                <div className="mt-4 flex items-center gap-2">
-                  {heroImages.map((_, index) => (
-                    <button
-                      key={`${project.slug}-hero-dot-${index}`}
-                      type="button"
-                      aria-label={`Show image ${index + 1}`}
-                      onClick={() => setActiveImage(index)}
-                      className={`h-2 rounded-full transition-all ${
-                        index === activeImage
-                          ? "w-7 bg-cyan"
-                          : "w-2 bg-white/50 hover:bg-white/80"
-                      }`}
-                    />
-                  ))}
-                </div>
-              )}
-            </div>
-          </div>
-
-          <div className="space-y-5 p-6 sm:p-8">
-            <p className="text-foreground/80">{project.desc}</p>
-
-            <div className="grid gap-4 sm:grid-cols-2">
-              {sections.map((section) => (
-                <div
-                  key={section.key}
-                  className="rounded-2xl border border-[var(--border-glass-strong)] bg-[var(--chip-bg)] p-5 transition-colors hover:bg-[var(--chip-bg-hover)]"
-                >
-                  <div className="flex items-center gap-2">
-                    <section.icon className={`h-4 w-4 ${section.color}`} />
-                    <div className="text-[13px] font-mono uppercase tracking-widest text-muted-foreground">
-                      {section.label}
-                    </div>
-                  </div>
-                  <p className="mt-2 text-sm leading-relaxed text-foreground/85">
-                    {cs[section.key as keyof typeof cs] as string}
-                  </p>
-                </div>
-              ))}
-            </div>
-
-            <div className="rounded-2xl border border-[var(--border-glass-strong)] bg-[var(--chip-bg)] p-5">
-              <div className="flex items-center gap-2">
-                <Wrench className="h-4 w-4 text-cyan" />
-                <div className="text-[13px] font-mono uppercase tracking-widest text-muted-foreground">
-                  Process & Tools
-                </div>
-              </div>
-              <div className="mt-3 flex flex-wrap gap-1.5">
-                {cs.tools.map((tool) => (
-                  <span
-                    key={tool}
-                    className="rounded-full border border-cyan/30 bg-cyan/10 px-2.5 py-1 text-[13px] font-medium text-cyan"
-                  >
-                    {tool}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            <div className="flex flex-wrap gap-3 pt-2">
-              {project.live && (
-                <a
-                  href={project.live}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group inline-flex items-center gap-2 rounded-full bg-[image:var(--gradient-aurora)] px-5 py-2.5 text-sm font-semibold text-neutral-950 shadow-[var(--shadow-glow-cyan)] transition-transform hover:scale-105"
-                >
-                  {projectLinkLabel(project)}
-                  <ExternalLink className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                </a>
-              )}
-              <button
-                type="button"
-                onClick={onClose}
-                className="inline-flex items-center gap-2 rounded-full glass px-5 py-2.5 text-sm font-semibold transition-colors hover:bg-foreground/10"
-              >
-                Close
-              </button>
-            </div>
-          </div>
+              {projectLinkLabel(project)} <ExternalLink className="h-4 w-4" />
+            </a>
+          )}
         </div>
-      </DialogContent>
-    </Dialog>
+
+        {images.length > 0 && (
+          <div className="mt-7">
+            <ImageStage key={project.slug} images={images} aspect="aspect-[16/9] max-h-[52dvh]" />
+          </div>
+        )}
+
+        <div className="mt-9 grid gap-10 lg:grid-cols-[1fr_17rem] lg:gap-12">
+          <div className="space-y-8">
+            <Section title="The problem">
+              <p>{cs.problem}</p>
+            </Section>
+            <Section title="Objective">
+              <p>{cs.objective}</p>
+            </Section>
+            <Section title="Approach">
+              <Approach text={cs.approach} />
+            </Section>
+            <section className="rounded-2xl bg-cyan/10 p-6">
+              <h3 className="flex items-center gap-2 text-sm font-semibold text-cyan">
+                <Lightbulb className="h-4 w-4" /> Key insight
+              </h3>
+              <p className="mt-2 text-lg font-medium leading-relaxed">{cs.insight}</p>
+            </section>
+            <Section title="Recommendation">
+              <p>{cs.recommendation}</p>
+            </Section>
+            <Section title="Result">
+              <p>{cs.impact}</p>
+            </Section>
+          </div>
+
+          <aside className="order-first space-y-7 border-border lg:order-none lg:border-l lg:pl-8">
+            {project.highlight && (
+              <div>
+                <TrendingUp className="h-5 w-5 text-cyan" />
+                <p className="mt-2 font-display text-xl font-semibold leading-snug">
+                  {project.highlight}
+                </p>
+              </div>
+            )}
+            <div>
+              <h3 className="mb-3 text-sm font-medium text-muted-foreground">Tools</h3>
+              <ChipList items={cs.tools} />
+            </div>
+            <div>
+              <h3 className="mb-2 text-sm font-medium text-muted-foreground">Data</h3>
+              <p className="text-sm leading-relaxed text-foreground/80">{cs.data}</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </DetailDialog>
   );
 }

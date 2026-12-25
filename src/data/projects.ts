@@ -152,23 +152,23 @@ export const projects: Project[] = [
     gallery: [
       {
         src: "/images_projects_data_analyst/Tokopedia_Text_Mining/Tokopedia_Text_Mining 1.webp",
-        alt: "Rating distribution of Tokopedia reviews",
-        caption: "Tokopedia Rating Distribution",
+        alt: "Average length of Tokopedia reviews by rating",
+        caption: "Average Review Length by Rating",
       },
       {
         src: "/images_projects_data_analyst/Tokopedia_Text_Mining/Tokopedia_Text_Mining 2.webp",
-        alt: "Share of sentiment categories in Tokopedia reviews",
-        caption: "Sentiment Category Share",
-      },
-      {
-        src: "/images_projects_data_analyst/Tokopedia_Text_Mining/Tokopedia_Text_Mining 3.webp",
         alt: "Daily trend of Tokopedia review counts",
         caption: "Daily Review Trend",
       },
       {
+        src: "/images_projects_data_analyst/Tokopedia_Text_Mining/Tokopedia_Text_Mining 3.webp",
+        alt: "Share of sentiment categories in Tokopedia reviews",
+        caption: "Sentiment Category Share",
+      },
+      {
         src: "/images_projects_data_analyst/Tokopedia_Text_Mining/Tokopedia_Text_Mining 4.webp",
-        alt: "Keyword word cloud of Tokopedia reviews",
-        caption: "Keyword Word Cloud",
+        alt: "Rating distribution of Tokopedia reviews",
+        caption: "Rating Distribution",
       },
       {
         src: "/images_projects_data_analyst/Tokopedia_Text_Mining/Confusion Matrix Tokopedia_Text_Mining.webp",
