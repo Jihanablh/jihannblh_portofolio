@@ -102,7 +102,7 @@ const stats = [
   { value: "15+", label: "Projects Completed", color: "text-cyan" },
   { value: "30+", label: "Certifications", color: "text-magenta" },
   { value: "3.72", label: "GPA / IPK", color: "text-violet" },
-  { value: "4+", label: "Organizations", color: "text-lime" },
+  { value: "4", label: "Roles & Experiences", color: "text-lime" },
 ];
 
 const experiences: ExperienceItem[] = [
@@ -1280,7 +1280,7 @@ function About() {
                 interaktif. Saya juga memiliki pengalaman mengajar sebagai{" "}
                 <span className="text-foreground">Teaching Assistant</span> dan
                 pengalaman organisasi melalui IEEE Student Branch Universitas
-                Bakrie serta Karang Taruna Cikoko.
+                Bakrie.
               </p>
               <div className="mt-6 flex flex-wrap gap-2">
                 {[
