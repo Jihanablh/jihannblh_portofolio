@@ -25,8 +25,11 @@ export type ProjectVisual = {
   caption: string;
 };
 
+export type ProjectGroup = "Data & BI" | "GIS" | "Web & Produk" | "Otomasi & QA";
+
 export type Project = {
   slug: string;
+  group: ProjectGroup;
   title: string;
   category: string;
   desc: string;
@@ -50,6 +53,7 @@ export const projectLinkLabel = (project: Project) =>
 export const projects: Project[] = [
   {
     slug: "webgis-yogyakarta",
+    group: "GIS",
     title: "WebGIS Yogyakarta",
     category: "WebGIS · Spatial Data",
     desc: "WebGIS interaktif untuk informasi spasial dan visualisasi data wilayah Yogyakarta.",
@@ -79,6 +83,7 @@ export const projects: Project[] = [
   },
   {
     slug: "barangbareng",
+    group: "Web & Produk",
     title: "BarangBareng",
     category: "Marketplace · Web App",
     desc: "Marketplace rental barang dengan flow listing, detail produk, checkout & simulasi pembayaran.",
@@ -107,6 +112,7 @@ export const projects: Project[] = [
   },
   {
     slug: "gis-buffer-service-area",
+    group: "GIS",
     title: "GIS Buffer & Service Area Analysis",
     category: "GIS · QGIS",
     desc: "Pengolahan data spasial, analisis buffer, service area, dan pemetaan kerawanan untuk pembacaan wilayah.",
@@ -133,6 +139,7 @@ export const projects: Project[] = [
   },
   {
     slug: "tokopedia-text-mining",
+    group: "Data & BI",
     title: "Tokopedia Review Text Mining & Sentiment Analysis",
     category: "Data Mining · NLP",
     desc: "Analisis 2.882 ulasan Tokopedia untuk memahami distribusi rating, tren harian, kata kunci, sentimen, dan performa klasifikasi Naive Bayes.",
@@ -197,6 +204,7 @@ export const projects: Project[] = [
   },
   {
     slug: "gofood-marketing",
+    group: "Data & BI",
     title: "GoFood Marketing Analytics",
     category: "Business Analysis",
     desc: "Optimasi budget & konversi kampanye marketing GoFood — roadmap penghematan 15% via retargeting.",
@@ -224,6 +232,7 @@ export const projects: Project[] = [
   },
   {
     slug: "global-superstore",
+    group: "Data & BI",
     title: "Global Superstore Executive Dashboard",
     category: "Business Intelligence",
     desc: "Dashboard strategis multi-currency untuk profitabilitas ritel global & evaluasi pasar.",
@@ -251,6 +260,7 @@ export const projects: Project[] = [
   },
   {
     slug: "ecommerce-sales",
+    group: "Data & BI",
     title: "E-Commerce Sales Performance",
     category: "Data Analysis",
     desc: "Analisis tren penjualan & korelasi keterlambatan pengiriman terhadap rating toko.",
@@ -278,6 +288,7 @@ export const projects: Project[] = [
   },
   {
     slug: "hr-analytics",
+    group: "Data & BI",
     title: "HR Analytics: Workforce Architecture",
     category: "People Analytics",
     desc: "Dashboard Diversity & Inclusion untuk memantau target kesetaraan & demografi karyawan.",
@@ -305,9 +316,11 @@ export const projects: Project[] = [
   },
   {
     slug: "snapbooth-studio",
+    group: "Web & Produk",
     title: "SnapBooth Studio",
     category: "Web Application",
     desc: "Aplikasi web photo booth interaktif untuk pengambilan dan kustomisasi foto secara digital.",
+    image: "/images_project_digital_product/snapboothstudio.webp",
     tags: ["TypeScript", "React", "Web App"],
     live: "https://github.com/Jihanablh/SnapBoothStudio",
     icon: Code2,
@@ -329,32 +342,35 @@ export const projects: Project[] = [
     },
   },
   {
-    slug: "loyalty-point-prediction",
-    title: "Loyalty Point Prediction Dashboard",
-    category: "Data Analysis · Predictive Modeling",
-    desc: "Model prediksi nilai akhir point loyalitas pelanggan berdasarkan data historis, ditampilkan dalam dashboard web interaktif.",
-    tags: ["Python", "TypeScript", "Predictive Modeling"],
+    slug: "prediksi-nilai-mahasiswa",
+    group: "Data & BI",
+    title: "Prediksi Nilai Mahasiswa",
+    category: "Data Analysis · Forecasting",
+    desc: "Dashboard yang memprediksi nilai M4 mahasiswa dari nilai M1 sampai M3, dengan metode Trend dan Weighted Moving Average.",
+    image: "/images_projects_data_analyst/dashboard_prediksi.webp",
+    tags: ["Python", "TypeScript", "Forecasting"],
     live: "https://github.com/Jihanablh/dashboard_prediktor_point",
     icon: LineChart,
     caseStudy: {
       problem:
-        "Data point loyalitas pelanggan (dalam format Excel) belum dianalisis untuk memprediksi nilai akhir yang akan diperoleh pelanggan ke depannya.",
+        "Nilai M1 sampai M3 sudah tersedia, tetapi arah perkembangan mahasiswa dan perkiraan nilai berikutnya belum terlihat.",
       objective:
-        "Membangun model prediksi nilai akhir point loyalitas dari data historis, serta menampilkannya dalam dashboard web yang mudah diakses.",
-      data: "Dataset point loyalitas pelanggan dalam format Excel.",
+        "Memprediksi nilai M4 dan menampilkannya dalam dashboard yang mudah dibaca.",
+      data: "Nilai M1, M2, dan M3 mahasiswa, diisi manual atau diunggah lewat file Excel/CSV.",
       approach:
-        "Analisis dan pemodelan prediksi menggunakan Python, kemudian hasil prediksi ditampilkan melalui dashboard web berbasis TypeScript.",
+        "Menghitung skor Trend dan Weighted Moving Average, dengan bobot terbesar pada nilai terbaru (M3), lalu menampilkan prediksi dan grafik per periode.",
       tools: ["Python", "TypeScript"],
       insight:
-        "Model mampu memproyeksikan nilai akhir point loyalitas berdasarkan pola data historis pelanggan.",
+        "Dashboard menunjukkan arah perkembangan nilai beserta kategori hasil prediksinya.",
       recommendation:
-        "Dashboard dapat digunakan tim loyalty program untuk memantau proyeksi point pelanggan secara berkala.",
+        "Hasil prediksi dapat dipakai untuk melihat lebih awal mahasiswa yang nilainya cenderung menurun.",
       impact:
-        "Studi kasus penerapan predictive modeling untuk program loyalitas pelanggan.",
+        "Prediksi dapat dilakukan untuk satu mahasiswa atau banyak mahasiswa sekaligus lewat unggah file.",
     },
   },
   {
     slug: "workflow-ai-n8n",
+    group: "Otomasi & QA",
     title: "AI Workflow Automation with n8n",
     category: "Workflow Automation",
     desc: "Automasi workflow berbasis n8n untuk riset tren business analyst & data analyst, dengan pengiriman laporan otomatis via email dan Telegram.",
@@ -380,6 +396,7 @@ export const projects: Project[] = [
   },
   {
     slug: "selenium-automation-testing",
+    group: "Otomasi & QA",
     title: "Selenium Automation Testing — E-Commerce QA",
     category: "Quality Assurance",
     desc: "Automated testing menggunakan Selenium untuk menguji fungsionalitas website dummy e-commerce.",

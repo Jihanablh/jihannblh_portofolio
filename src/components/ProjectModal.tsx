@@ -110,7 +110,7 @@ export function ProjectModal({
             </button>
 
             <div className="absolute bottom-0 left-0 right-0 z-10 p-6 sm:p-8">
-              <div className="inline-flex items-center gap-2 rounded-full glass px-3 py-1 text-xs">
+              <div className="inline-flex items-center gap-2 rounded-full glass px-3 py-1 text-[13px]">
                 <project.icon className="h-3 w-3 text-cyan" /> {project.category}
               </div>
               <h2 className="mt-3 max-w-3xl font-display text-2xl font-bold sm:text-4xl">
@@ -148,7 +148,7 @@ export function ProjectModal({
                 >
                   <div className="flex items-center gap-2">
                     <section.icon className={`h-4 w-4 ${section.color}`} />
-                    <div className="text-xs font-mono uppercase tracking-widest text-muted-foreground">
+                    <div className="text-[13px] font-mono uppercase tracking-widest text-muted-foreground">
                       {section.label}
                     </div>
                   </div>
@@ -162,7 +162,7 @@ export function ProjectModal({
             <div className="rounded-2xl border border-[var(--border-glass-strong)] bg-[var(--chip-bg)] p-5">
               <div className="flex items-center gap-2">
                 <Wrench className="h-4 w-4 text-cyan" />
-                <div className="text-xs font-mono uppercase tracking-widest text-muted-foreground">
+                <div className="text-[13px] font-mono uppercase tracking-widest text-muted-foreground">
                   Process & Tools
                 </div>
               </div>
@@ -170,7 +170,7 @@ export function ProjectModal({
                 {cs.tools.map((tool) => (
                   <span
                     key={tool}
-                    className="rounded-full border border-cyan/30 bg-cyan/10 px-2.5 py-1 text-xs font-medium text-cyan"
+                    className="rounded-full border border-cyan/30 bg-cyan/10 px-2.5 py-1 text-[13px] font-medium text-cyan"
                   >
                     {tool}
                   </span>

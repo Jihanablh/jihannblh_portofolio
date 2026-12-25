@@ -6,7 +6,6 @@ import {
   Github,
   Linkedin,
   Mail,
-  FileText,
   MapPin,
   GraduationCap,
   Briefcase,
@@ -25,15 +24,28 @@ import {
   Menu,
   X,
   TrendingUp,
-  Download,
   BadgeCheck,
   type LucideIcon,
+  AppWindow,
+  Bot,
+  Check,
+  Copy,
+  FileSpreadsheet,
+  FlaskConical,
+  Globe,
+  LineChart,
+  Presentation,
+  Search,
+  Send,
+  Table2,
+  Workflow,
 } from "lucide-react";
 import Hero3D from "@/components/Hero3D";
 import { Reveal } from "@/components/Reveal";
 import { ProjectModal } from "@/components/ProjectModal";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
-import { projectLinkLabel, projects, type Project } from "@/data/projects";
+import { brandIcons } from "@/data/brandIcons";
+import { projectLinkLabel, projects, type Project, type ProjectGroup } from "@/data/projects";
 
 const contactLinks = {
   email: "mailto:jihannabilah624@gmail.com",
@@ -42,6 +54,20 @@ const contactLinks = {
 } as const;
 
 const experiences: ExperienceItem[] = [
+  {
+    role: "IT Business Analyst Intern",
+    org: "Vesperia",
+    period: "2026 - Jan 2027",
+    status: "Ongoing",
+    icon: Workflow,
+    accent: "from-violet-400/30 to-cyan-500/10",
+    impact: [
+      "Translate stakeholder needs into system requirements and ERD for a financial literacy ambassador platform with four user roles.",
+      "Map the article submission and approval flow end to end, covering statuses, data fields, validation, and notifications, and document it as an implementation plan.",
+      "Define the scope of role-based dashboards, campaign reporting, and communication features for each user role.",
+    ],
+    tags: ["Requirements Analysis", "ERD", "Process Mapping", "Documentation"],
+  },
   {
     role: "Junior Data Analyst",
     org: "PT Vinix Seven Aurum - MSIB Mandiri Batch 4",
@@ -62,14 +88,15 @@ const experiences: ExperienceItem[] = [
       {
         label: "View Internship Certificate",
         title: "Data Analyst Internship - PT Vinix Seven Aurum",
-        file: "/certificates/Jihan Nabilah Rahman_Sertifikat Utama_Vinix7.pdf",
-        type: "PDF",
+        images: [
+          "/certificates/view/vinix-data-analyst-internship-1.webp",
+          "/certificates/view/vinix-data-analyst-internship-2.webp",
+        ],
       },
       {
         label: "View Impact Project Certificate",
         title: "Impact Project - Data Analyst",
-        file: "/certificates/Jihan Nabilah Rahman_Sertifikat Proyek_vinix7.pdf",
-        type: "PDF",
+        images: ["/certificates/view/vinix-impact-project-1.webp"],
       },
     ],
   },
@@ -91,8 +118,7 @@ const experiences: ExperienceItem[] = [
       {
         label: "View Teaching Assistant Certificate",
         title: "Operating System Teaching Assistant",
-        file: "/certificates/Sertifikat Asisten Praktikum System Operation SIF Ganjil 20252026.pdf",
-        type: "PDF",
+        images: ["/certificates/view/operating-system-assistant-1.webp"],
       },
     ],
   },
@@ -112,8 +138,7 @@ const experiences: ExperienceItem[] = [
       {
         label: "View Teaching Assistant Certificate",
         title: "Teaching Assistant - Information Systems Analysis and Design",
-        file: "/certificates/Sertifikat Asisten Praktikum Analisis Perancangan Sistem Informasi 20252026.pdf",
-        type: "PDF",
+        images: ["/certificates/view/system-analysis-assistant-1.webp"],
       },
     ],
   },
@@ -140,8 +165,7 @@ const experiences: ExperienceItem[] = [
       {
         label: "View Appreciation Certificate",
         title: "IEEE HRN Committee Appreciation Certificate",
-        file: "/certificates/HRN IEEE Jihan Nabilah Rahman.png",
-        type: "Image",
+        images: ["/certificates/view/ieee-hrn-appreciation-1.webp"],
       },
     ],
   },
@@ -162,8 +186,10 @@ const certifications: CertificateItem[] = [
       "Applied Excel, SQL, Python, and dashboarding workflows to support data-driven business decisions.",
     ],
     skills: ["Data Cleaning", "EDA", "Excel", "SQL", "Dashboarding"],
-    file: "/certificates/Jihan Nabilah Rahman_Sertifikat Utama_Vinix7.pdf",
-    fileLabel: "PDF",
+    images: [
+      "/certificates/view/vinix-data-analyst-internship-1.webp",
+      "/certificates/view/vinix-data-analyst-internship-2.webp",
+    ],
     thumbnail: "/certificates/preview-vinix-data-analyst-internship.webp",
     accent: "from-blue-400/30 via-cyan-500/15 to-violet-500/10",
   },
@@ -181,8 +207,7 @@ const certifications: CertificateItem[] = [
       "Presented the results through a dashboard-based report and earned a final score of 95/100.",
     ],
     skills: ["Survey Analysis", "Sentiment Analysis", "Data Visualisation", "Reporting"],
-    file: "/certificates/Jihan Nabilah Rahman_Sertifikat Proyek_vinix7.pdf",
-    fileLabel: "PDF",
+    images: ["/certificates/view/vinix-impact-project-1.webp"],
     thumbnail: "/certificates/preview-vinix-impact-project.webp",
     accent: "from-cyan-400/30 via-blue-500/15 to-indigo-500/10",
   },
@@ -200,8 +225,7 @@ const certifications: CertificateItem[] = [
       "Provides additional formal evidence of professional participation and commitment.",
     ],
     skills: ["Data Analysis", "Professional Practice", "MSIB", "Team Collaboration"],
-    file: "/certificates/Jihan Nabilah Nabilah_Sertifikat KEIKUTSERTAAN_Vinix7.pdf",
-    fileLabel: "PDF",
+    images: ["/certificates/view/vinix-participation-1.webp"],
     thumbnail: "/certificates/preview-vinix-participation.webp",
     accent: "from-blue-400/30 via-cyan-500/15 to-indigo-500/10",
   },
@@ -219,8 +243,7 @@ const certifications: CertificateItem[] = [
       "Selected benchmark stores, evaluated trial performance, and translated findings into recommendations for a Category Manager.",
     ],
     skills: ["Customer Analytics", "Uplift Testing", "Commercial Insights", "Reporting"],
-    file: "/certificates/Sertifikat_Data Analytics_Quantium_FORAGE.pdf",
-    fileLabel: "PDF",
+    images: ["/certificates/view/quantium-data-analytics-1.webp"],
     thumbnail: "/certificates/preview-quantium-data-analytics.webp",
     accent: "from-rose-400/30 via-fuchsia-500/15 to-violet-500/10",
   },
@@ -238,10 +261,7 @@ const certifications: CertificateItem[] = [
       "Earned a score of 98 in the accompanying transcript assessment.",
     ],
     skills: ["AI-Assisted Analysis", "Data Analysis", "Analytical Workflow", "Final Project"],
-    file: "/certificates/Sertifikat IBM_Data AI Agent for Data Analysis.pdf",
-    fileLabel: "PDF",
-    supportingFile: "/certificates/Nilai Transkrip IBM_Data AI Agent for Data Analysis.pdf",
-    supportingFileLabel: "View Transcript",
+    images: ["/certificates/view/ibm-ai-agent-data-analysis-1.webp"],
     thumbnail: "/certificates/preview-ibm-ai-agent-data-analysis.webp",
     accent: "from-sky-400/30 via-blue-500/15 to-indigo-500/10",
   },
@@ -259,8 +279,11 @@ const certifications: CertificateItem[] = [
       "Practised presenting analytical results through business-intelligence dashboards in Power BI.",
     ],
     skills: ["Excel", "SQL", "Python", "Power BI", "Business Intelligence"],
-    file: "/certificates/Jihan Nabilah Rahman - Sertifikat Data Analyst Batch 4 (1).pdf",
-    fileLabel: "PDF",
+    images: [
+      "/certificates/view/karirnex-data-analyst-bootcamp-1.webp",
+      "/certificates/view/karirnex-data-analyst-bootcamp-2.webp",
+      "/certificates/view/karirnex-data-analyst-bootcamp-3.webp",
+    ],
     thumbnail: "/certificates/preview-karirnex-data-analyst-bootcamp.webp",
     accent: "from-orange-400/30 via-amber-500/15 to-rose-500/10",
   },
@@ -278,8 +301,7 @@ const certifications: CertificateItem[] = [
       "Demonstrated project-based problem solving and communication of insights.",
     ],
     skills: ["Business Analysis", "Decision Research", "Data Analysis", "Insight Communication"],
-    file: "/certificates/Sertifikat Jihan Nabilah Rahman_Data Analyst Project Business Decision Research_Dqlab.pdf",
-    fileLabel: "PDF",
+    images: ["/certificates/view/dqlab-business-decision-research-1.webp"],
     thumbnail: "/certificates/preview-dqlab-business-decision-research.webp",
     accent: "from-fuchsia-400/25 via-purple-500/15 to-indigo-500/10",
   },
@@ -297,8 +319,7 @@ const certifications: CertificateItem[] = [
       "Strengthened the bridge between data extraction, transformation, and analytical interpretation.",
     ],
     skills: ["SQL", "Python", "Case Study", "Data Analysis"],
-    file: "/certificates/certificate-DQLABMB6SPOPIBWD.pdf",
-    fileLabel: "PDF",
+    images: ["/certificates/view/dqlab-data-analyst-sql-python-1.webp"],
     thumbnail: "/certificates/preview-dqlab-data-analyst-sql-python.webp",
     accent: "from-emerald-400/25 via-cyan-500/15 to-blue-500/10",
   },
@@ -316,8 +337,7 @@ const certifications: CertificateItem[] = [
       "Built foundational segmentation knowledge for customer and commercial analysis.",
     ],
     skills: ["Customer Segmentation", "Python", "Marketing Analytics", "Customer Analytics"],
-    file: "/certificates/Sertifikat Jihan Nabilah Rahman_Customer Segmentation with Python - Part 1_Dqlab.pdf",
-    fileLabel: "PDF",
+    images: ["/certificates/view/dqlab-customer-segmentation-part-1-1.webp"],
     thumbnail: "/certificates/preview-dqlab-customer-segmentation-part-1.webp",
     accent: "from-pink-400/25 via-rose-500/15 to-orange-500/10",
   },
@@ -335,8 +355,7 @@ const certifications: CertificateItem[] = [
       "Reinforced customer profiling and analytical thinking for business use cases.",
     ],
     skills: ["Customer Segmentation", "Python", "Customer Profiling", "Marketing Analytics"],
-    file: "/certificates/certificate-DQLABDSCS1OGQADB.pdf",
-    fileLabel: "PDF",
+    images: ["/certificates/view/dqlab-customer-segmentation-part-2-1.webp"],
     thumbnail: "/certificates/preview-dqlab-customer-segmentation-part-2.webp",
     accent: "from-rose-400/25 via-fuchsia-500/15 to-purple-500/10",
   },
@@ -354,8 +373,10 @@ const certifications: CertificateItem[] = [
       "Practised translating data into clear and decision-friendly visuals.",
     ],
     skills: ["Data Visualisation", "Google Sheets", "Chart Design", "Data Storytelling"],
-    file: "/certificates/Sertifikat_Belajar Dasar Visualisasi Data_Dicoding.pdf",
-    fileLabel: "PDF",
+    images: [
+      "/certificates/view/dicoding-data-visualisation-1.webp",
+      "/certificates/view/dicoding-data-visualisation-2.webp",
+    ],
     thumbnail: "/certificates/preview-dicoding-data-visualisation.webp",
     accent: "from-teal-400/25 via-cyan-500/15 to-blue-500/10",
   },
@@ -373,8 +394,7 @@ const certifications: CertificateItem[] = [
       "Completed the course with verified identity and participation.",
     ],
     skills: ["Data Analytics", "Analytical Thinking", "Business Insight", "Data Workflow"],
-    file: "/certificates/Jihan Nabilah Rahman_Revou_Data Analisis.pdf",
-    fileLabel: "PDF",
+    images: ["/certificates/view/revou-intro-data-analytics-1.webp"],
     thumbnail: "/certificates/preview-revou-intro-data-analytics.webp",
     accent: "from-orange-400/25 via-red-500/15 to-pink-500/10",
   },
@@ -392,8 +412,7 @@ const certifications: CertificateItem[] = [
       "Completed the learning plan recorded in IBM's Your Learning Builder system.",
     ],
     skills: ["Data Literacy", "Data Fundamentals", "Analytical Thinking"],
-    file: "/certificates/Sertifikat_Getting Started with Data_IBM.pdf",
-    fileLabel: "PDF",
+    images: ["/certificates/view/ibm-getting-started-with-data-1.webp"],
     thumbnail: "/certificates/preview-ibm-getting-started-with-data.webp",
     accent: "from-slate-300/20 via-blue-400/15 to-cyan-500/10",
   },
@@ -410,8 +429,7 @@ const certifications: CertificateItem[] = [
       "Strengthened knowledge of workflows used in larger-scale data environments.",
     ],
     skills: ["Big Data", "Data Integration", "Data Processing", "Data Pipelines"],
-    file: "/certificates/Sertifikat Jihan Nabilah Rahman_Big Data Integration and Processing_Coursera.pdf",
-    fileLabel: "PDF",
+    images: ["/certificates/view/coursera-big-data-integration-1.webp"],
     thumbnail: "/certificates/preview-coursera-big-data-integration.webp",
     accent: "from-blue-400/25 via-indigo-500/15 to-violet-500/10",
   },
@@ -428,8 +446,7 @@ const certifications: CertificateItem[] = [
       "Strengthened understanding of AI-assisted categorisation inside a data workflow.",
     ],
     skills: ["Data Classification", "IBM Granite", "AI for Data", "Categorisation"],
-    file: "/certificates/Completion Certificate _ SkillsBuild.pdf",
-    fileLabel: "PDF",
+    images: ["/certificates/view/ibm-granite-data-classification-1.webp"],
     thumbnail: "/certificates/preview-ibm-granite-data-classification.webp",
     accent: "from-amber-300/25 via-yellow-500/10 to-slate-500/10",
   },
@@ -447,8 +464,12 @@ const certifications: CertificateItem[] = [
       "Completed an industry-referenced competency course with certificate validity through 2027.",
     ],
     skills: ["Data Science", "Data Fundamentals", "Decision Making", "Data Concepts"],
-    file: "/certificates/Sertifikat Jihan Nabilah Rahman_Data Scientist.pdf",
-    fileLabel: "PDF",
+    images: [
+      "/certificates/view/dicoding-basic-data-science-1.webp",
+      "/certificates/view/dicoding-basic-data-science-2.webp",
+      "/certificates/view/dicoding-basic-data-science-3.webp",
+      "/certificates/view/dicoding-basic-data-science-4.webp",
+    ],
     thumbnail: "/certificates/preview-dicoding-basic-data-science.webp",
     accent: "from-sky-400/25 via-cyan-500/15 to-teal-500/10",
   },
@@ -466,8 +487,7 @@ const certifications: CertificateItem[] = [
       "Added platform familiarity relevant to data-intelligence and model-development workflows.",
     ],
     skills: ["Azure", "Machine Learning", "Cloud Analytics", "Microsoft Learn"],
-    file: "/certificates/Achievements - jihannabilahrahman-9879 _ Microsoft Learn.pdf",
-    fileLabel: "PDF",
+    images: ["/certificates/view/microsoft-machine-learning-azure-1.webp"],
     thumbnail: "/certificates/preview-microsoft-machine-learning-azure.webp",
     accent: "from-blue-500/25 via-sky-500/15 to-cyan-500/10",
   },
@@ -485,8 +505,7 @@ const certifications: CertificateItem[] = [
       "Built preparation for the AI-900 fundamentals pathway.",
     ],
     skills: ["Azure AI", "AI Fundamentals", "Cloud Concepts", "Data Intelligence"],
-    file: "/certificates/1861463 - Jihan Nabilah Rahman - Certificate of Completion.pdf",
-    fileLabel: "PDF",
+    images: ["/certificates/view/azure-ai-fundamentals-1.webp"],
     thumbnail: "/certificates/preview-azure-ai-fundamentals.webp",
     accent: "from-sky-400/25 via-blue-500/15 to-indigo-500/10",
   },
@@ -503,8 +522,7 @@ const certifications: CertificateItem[] = [
       "Completed 3.5 hours of guided course material.",
     ],
     skills: ["Python", "Machine Learning", "Model Fundamentals", "Udemy"],
-    file: "/certificates/Sertifikat Jihan Nabilah Rahman_Machine Learning - Fundamental of Python Machine Learning_Udemy.pdf",
-    fileLabel: "PDF",
+    images: ["/certificates/view/udemy-python-machine-learning-1.webp"],
     thumbnail: "/certificates/preview-udemy-python-machine-learning.webp",
     accent: "from-violet-400/25 via-purple-500/15 to-fuchsia-500/10",
   },
@@ -521,8 +539,7 @@ const certifications: CertificateItem[] = [
       "Expanded modelling knowledge alongside the core data-analyst skill set.",
     ],
     skills: ["Machine Learning", "Artificial Intelligence", "Case Study", "DQLab"],
-    file: "/certificates/certificate-DQLABMB6MAIBNELWF.pdf",
-    fileLabel: "PDF",
+    images: ["/certificates/view/dqlab-machine-learning-ai-1.webp"],
     thumbnail: "/certificates/preview-dqlab-machine-learning-ai.webp",
     accent: "from-indigo-400/25 via-violet-500/15 to-purple-500/10",
   },
@@ -539,8 +556,7 @@ const certifications: CertificateItem[] = [
       "Added foundational exposure to the data-science career pathway.",
     ],
     skills: ["Data Science", "Career Exploration", "Data Fundamentals"],
-    file: "/certificates/certificate-293709DATA_SCIENCE1112025.pdf",
-    fileLabel: "PDF",
+    images: ["/certificates/view/rakamin-data-science-journey-1.webp"],
     thumbnail: "/certificates/preview-rakamin-data-science-journey.webp",
     accent: "from-emerald-400/25 via-green-500/15 to-lime-500/10",
   },
@@ -557,8 +573,7 @@ const certifications: CertificateItem[] = [
       "Reinforced exposure to current data-science topics and career development.",
     ],
     skills: ["Data Science", "Industry Learning", "Career Development"],
-    file: "/certificates/SERTIFIKAT JIHAN NABILAH RAHMAN_DATA SCIENCE_DIBIMBING.pdf",
-    fileLabel: "PDF",
+    images: ["/certificates/view/dibimbing-data-science-festival-1.webp"],
     thumbnail: "/certificates/preview-dibimbing-data-science-festival.webp",
     accent: "from-sky-400/25 via-blue-500/15 to-cyan-500/10",
   },
@@ -576,8 +591,11 @@ const certifications: CertificateItem[] = [
       "Practised Python syntax and development environments commonly used in analytics.",
     ],
     skills: ["Python", "Jupyter Notebook", "Google Colab", "Programming Fundamentals"],
-    file: "/certificates/SERTIFIKAT JIHAN NABILAH RAHMAN_PEMROGRAMAN DENGAN PYTHON_DICODING.pdf",
-    fileLabel: "PDF",
+    images: [
+      "/certificates/view/dicoding-python-programming-1.webp",
+      "/certificates/view/dicoding-python-programming-2.webp",
+      "/certificates/view/dicoding-python-programming-3.webp",
+    ],
     thumbnail: "/certificates/preview-dicoding-python-programming.webp",
     accent: "from-cyan-400/25 via-sky-500/15 to-blue-500/10",
   },
@@ -595,8 +613,7 @@ const certifications: CertificateItem[] = [
       "Strengthened the technical foundation that supports automation and data-analysis work.",
     ],
     skills: ["Python", "Coding", "Programming Fundamentals", "Technical Foundation"],
-    file: "/certificates/Sertifikat SIC Jihan Nabilah Rahman.pdf",
-    fileLabel: "PDF",
+    images: ["/certificates/view/samsung-innovation-campus-python-1.webp"],
     thumbnail: "/certificates/preview-samsung-innovation-campus-python.webp",
     accent: "from-blue-400/25 via-indigo-500/15 to-slate-500/10",
   },
@@ -614,8 +631,7 @@ const certifications: CertificateItem[] = [
       "Provided consultation and structured feedback on requirements and prototypes.",
     ],
     skills: ["System Analysis", "UML", "ERD", "Technical Mentoring"],
-    file: "/certificates/Sertifikat Asisten Praktikum Analisis Perancangan Sistem Informasi 20252026.pdf",
-    fileLabel: "PDF",
+    images: ["/certificates/view/system-analysis-assistant-1.webp"],
     thumbnail: "/certificates/preview-system-analysis-assistant.webp",
     accent: "from-cyan-400/25 via-blue-500/15 to-violet-500/10",
   },
@@ -633,8 +649,7 @@ const certifications: CertificateItem[] = [
       "Demonstrates systems knowledge, documentation, communication, and structured technical mentoring.",
     ],
     skills: ["Operating Systems", "System Fundamentals", "Technical Mentoring", "Problem Solving"],
-    file: "/certificates/Sertifikat Asisten Praktikum System Operation SIF Ganjil 20252026.pdf",
-    fileLabel: "PDF",
+    images: ["/certificates/view/operating-system-assistant-1.webp"],
     thumbnail: "/certificates/preview-operating-system-assistant.webp",
     accent: "from-orange-400/25 via-amber-500/15 to-rose-500/10",
   },
@@ -652,8 +667,7 @@ const certifications: CertificateItem[] = [
       "Supports system-analysis capability through broader technical infrastructure knowledge.",
     ],
     skills: ["Computer Networks", "Network Security", "System Fundamentals", "Technical Analysis"],
-    file: "/certificates/Sertifikat Jihan Nabilah Rahman_Computer Networks and Network Security_Coursera.pdf",
-    fileLabel: "PDF",
+    images: ["/certificates/view/coursera-network-security-1.webp"],
     thumbnail: "/certificates/preview-coursera-network-security.webp",
     accent: "from-cyan-400/25 via-blue-500/15 to-indigo-500/10",
   },
@@ -671,8 +685,7 @@ const certifications: CertificateItem[] = [
       "Supports system-analysis work by strengthening risk, control, and non-functional requirements knowledge.",
     ],
     skills: ["Cybersecurity Compliance", "Governance", "System Requirements", "Risk Controls"],
-    file: "/certificates/Sertifikat Jihan Nabilah Rahman_Cybersecurity Compliance Framework, Standards & Regulations_Coursera.pdf",
-    fileLabel: "PDF",
+    images: ["/certificates/view/coursera-cybersecurity-compliance-1.webp"],
     thumbnail: "/certificates/preview-coursera-cybersecurity-compliance.webp",
     accent: "from-indigo-400/25 via-blue-500/15 to-cyan-500/10",
   },
@@ -690,8 +703,7 @@ const certifications: CertificateItem[] = [
       "Added a user-centred method relevant to business requirements and solution design.",
     ],
     skills: ["Design Thinking", "Problem Framing", "User Needs", "Solution Design"],
-    file: "/certificates/Sertifikat_Jihan Nabilah Rahman_Design Thinking_UBakrie.pdf",
-    fileLabel: "PDF",
+    images: ["/certificates/view/ubakrie-design-thinking-1.webp"],
     thumbnail: "/certificates/preview-ubakrie-design-thinking.webp",
     accent: "from-amber-400/25 via-orange-500/15 to-yellow-500/10",
   },
@@ -709,97 +721,92 @@ const certifications: CertificateItem[] = [
       "Supports system-analysis deliverables such as wireframes, prototypes, and stakeholder walkthroughs.",
     ],
     skills: ["Figma", "UI Prototyping", "Wireframing", "System Design"],
-    file: "/certificates/Sertifikat Jihan Nabilah Rahman_FIGMA TOOLS_MySkill.pdf",
-    fileLabel: "PDF",
+    images: ["/certificates/view/myskill-figma-tools-1.webp"],
     thumbnail: "/certificates/preview-myskill-figma-tools.webp",
     accent: "from-emerald-400/25 via-teal-500/15 to-cyan-500/10",
   },
 ];
 const stats = [
-  { value: `${projects.length}`, label: "Projects", color: "text-cyan" },
+  { value: `${projects.length}`, label: "Projects", icon: BarChart3, to: "/projects" },
+  { value: `${experiences.length}`, label: "Experiences", icon: Briefcase, to: "/experience" },
   {
     value: `${certifications.length}`,
     label: "Certificates",
-    color: "text-magenta",
+    icon: BadgeCheck,
+    to: "/certificates",
   },
-  { value: "3.72", label: "GPA / IPK", color: "text-violet" },
-  {
-    value: `${experiences.length}`,
-    label: "Roles & Experiences",
-    color: "text-lime",
-  },
-];
+  { value: "3.72", label: "IPK dari 4.00", icon: GraduationCap, to: undefined },
+] as const;
 
-// Shown on the home page; the full lists live on /projects and /certificates.
+// Shown on the home page; the full lists live on their own pages.
 const homeProjectSlugs = ["tokopedia-text-mining", "global-superstore", "gofood-marketing"];
-const homeCertificateTitles = [
+const topCertificateTitles = [
   "Data Analyst Internship - MSIB Mandiri Batch 4",
-  "Data Analyst Bootcamp - Excel, SQL, Python & Power BI",
+  "Impact Project - Data Analyst",
   "Quantium Data Analytics Job Simulation",
+  "Data - AI Agent for Data Analysis",
+  "Data Analyst Bootcamp - Excel, SQL, Python & Power BI",
+  "Information Systems Analysis and Design Teaching Assistant",
 ];
 
-const skillGroups = [
+type Tool = {
+  name: string;
+  kind: "Bahasa" | "BI & Spreadsheet" | "Visualisasi" | "Spasial";
+  brand?: keyof typeof brandIcons;
+  icon?: LucideIcon;
+  match?: string;
+};
+
+const tools: Tool[] = [
+  { name: "Python", kind: "Bahasa", brand: "python" },
+  { name: "SQL", kind: "Bahasa", icon: Database },
+  { name: "Power BI", kind: "BI & Spreadsheet", icon: BarChart3 },
+  { name: "Microsoft Excel", kind: "BI & Spreadsheet", icon: FileSpreadsheet },
+  { name: "Google Data Studio", kind: "BI & Spreadsheet", icon: Table2 },
+  { name: "Matplotlib", kind: "Visualisasi", icon: LineChart },
+  { name: "Seaborn", kind: "Visualisasi", icon: TrendingUp },
+  { name: "Plotly", kind: "Visualisasi", brand: "plotly" },
+  { name: "QGIS", kind: "Spasial", brand: "qgis" },
+  { name: "WebGIS", kind: "Spasial", brand: "leaflet", match: "Leaflet.js" },
+  { name: "JavaScript", kind: "Bahasa", brand: "javascript" },
+  { name: "HTML/CSS", kind: "Bahasa", brand: "html5" },
+];
+
+const toolColors: Record<Tool["kind"], string> = {
+  Bahasa: "text-cyan",
+  "BI & Spreadsheet": "text-violet",
+  Visualisasi: "text-magenta",
+  Spasial: "text-lime",
+};
+
+const workSteps = [
+  { title: "Pahami", icon: Search, items: ["System Analysis"] },
+  { title: "Bersihkan", icon: Database, items: ["Data Cleaning"] },
   {
-    title: "Languages",
-    icon: Code2,
-    items: ["Python", "SQL", "JavaScript", "HTML/CSS"],
-  },
-  {
-    title: "Analytics & BI",
+    title: "Eksplorasi",
     icon: BarChart3,
-    items: ["Power BI", "Microsoft Excel", "Google Data Studio", "Matplotlib", "Seaborn", "Plotly"],
+    items: ["EDA", "Statistical Analysis", "Spatial Analysis"],
   },
   {
-    title: "Methods",
+    title: "Modelkan",
     icon: Brain,
-    items: [
-      "Data Cleaning",
-      "Statistical Analysis",
-      "EDA",
-      "K-Means Clustering",
-      "Regression Analysis",
-      "Random Forest",
-      "A/B Testing",
-    ],
+    items: ["K-Means Clustering", "Regression Analysis", "Random Forest"],
   },
-  {
-    title: "Spatial & Systems",
-    icon: MapIcon,
-    items: ["QGIS", "WebGIS", "Spatial Analysis", "System Analysis"],
-  },
+  { title: "Uji", icon: FlaskConical, items: ["A/B Testing"] },
+  { title: "Sajikan", icon: Presentation, items: ["Dashboard", "Business Insight"] },
 ];
 
-const marqueeRow1 = [
-  "Python",
-  "SQL",
-  "Power BI",
-  "Microsoft Excel",
-  "Google Data Studio",
-  "EDA",
-  "Regression Analysis",
-  "Data Cleaning",
-  "Random Forest",
+const projectGroups: { name: ProjectGroup; icon: LucideIcon }[] = [
+  { name: "Data & BI", icon: BarChart3 },
+  { name: "GIS", icon: MapIcon },
+  { name: "Web & Produk", icon: AppWindow },
+  { name: "Otomasi & QA", icon: Workflow },
 ];
-
-const marqueeRow2 = [
-  "Matplotlib",
-  "Seaborn",
-  "Plotly",
-  "QGIS",
-  "WebGIS",
-  "Spatial Analysis",
-  "K-Means Clustering",
-  "A/B Testing",
-  "System Analysis",
-];
-
-const sectionIds = ["home", "about", "projects", "experience", "certificates", "skills", "contact"];
 
 type PortfolioDocument = {
   label: string;
   title: string;
-  file: string;
-  type: "PDF" | "Image";
+  images: string[];
 };
 
 type ExperienceItem = {
@@ -807,7 +814,7 @@ type ExperienceItem = {
   org: string;
   location?: string;
   period: string;
-  status?: "Completed";
+  status?: "Completed" | "Ongoing";
   icon: LucideIcon;
   accent: string;
   impact: string[];
@@ -830,32 +837,10 @@ type CertificateItem = {
   summary: string;
   highlights: string[];
   skills: string[];
-  file: string;
-  fileLabel: "PDF" | "Image";
-  supportingFile?: string;
-  supportingFileLabel?: string;
+  images: string[];
   thumbnail: string;
   accent: string;
 };
-
-function useScrollSpy() {
-  const [active, setActive] = useState("home");
-  useEffect(() => {
-    const handler = () => {
-      const y = window.scrollY + 120;
-      let current = "home";
-      for (const id of sectionIds) {
-        const el = document.getElementById(id);
-        if (el && el.offsetTop <= y) current = id;
-      }
-      setActive(current);
-    };
-    handler();
-    window.addEventListener("scroll", handler, { passive: true });
-    return () => window.removeEventListener("scroll", handler);
-  }, []);
-  return active;
-}
 
 type ThemeMode = "dark" | "pink";
 
@@ -886,29 +871,25 @@ function ThemeToggle({ theme, setTheme }: { theme: ThemeMode; setTheme: (m: Them
     <button
       onClick={() => setTheme(isPink ? "dark" : "pink")}
       aria-label={`Switch to ${isPink ? "dark" : "pink"} mode`}
-      className="relative inline-flex h-8 items-center gap-1.5 rounded-full glass px-2.5 text-xs font-medium text-foreground transition-colors hover:bg-white/10"
+      className="relative inline-flex h-10 min-w-10 items-center justify-center rounded-full glass text-sm font-medium text-foreground transition-colors hover:bg-white/10"
       title={isPink ? "Switch to dark mode" : "Switch to pink mode"}
     >
       {isPink ? (
-        <Heart className="h-3.5 w-3.5 text-magenta" />
+        <Heart className="h-[18px] w-[18px] text-magenta" />
       ) : (
-        <Moon className="h-3.5 w-3.5 text-cyan" />
+        <Moon className="h-[18px] w-[18px] text-cyan" />
       )}
-      <span className="hidden sm:inline">{isPink ? "Pink" : "Dark"}</span>
     </button>
   );
 }
 
-type PageId = "home" | "projects" | "certificates";
+type PageId = "home" | "projects" | "experience" | "certificates";
 
 const navLinks = [
   { id: "home", label: "Home", to: "/" },
-  { id: "about", label: "About", to: "/", hash: "about" },
   { id: "projects", label: "Projects", to: "/projects" },
-  { id: "experience", label: "Experience", to: "/", hash: "experience" },
+  { id: "experience", label: "Experience", to: "/experience" },
   { id: "certificates", label: "Certificates", to: "/certificates" },
-  { id: "skills", label: "Skills", to: "/", hash: "skills" },
-  { id: "contact", label: "Contact", to: "/", hash: "contact" },
 ] as const;
 
 function Nav({
@@ -922,8 +903,7 @@ function Nav({
 }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const section = useScrollSpy();
-  const active = page === "home" ? section : page;
+  const active = page;
   // Every page ends with the contact section, so stay on the current page.
   const contactPage = page === "home" ? "/" : (`/${page}` as const);
   useEffect(() => {
@@ -945,25 +925,29 @@ function Nav({
     >
       <nav className="mx-auto max-w-6xl px-4">
         <div
-          className={`flex items-center justify-between rounded-full px-5 py-2.5 transition-all duration-500 ${scrolled ? "glass-strong shadow-[var(--shadow-elevated)]" : "glass"}`}
+          className={`flex items-center justify-between rounded-full py-2.5 pl-5 pr-2.5 transition-all md:grid md:grid-cols-[1fr_auto_1fr] duration-500 ${scrolled ? "border border-border bg-background/95 shadow-[var(--shadow-elevated)] backdrop-blur-xl" : "glass"}`}
         >
-          <Link to="/" hash="" className="flex items-center gap-2 font-display font-semibold">
-            <span className="grid h-8 w-8 place-items-center rounded-full bg-[var(--gradient-aurora)] text-[color:var(--primary-foreground)]">
+          <Link
+            to="/"
+            hash=""
+            className="flex items-center gap-2.5 font-display text-lg font-semibold"
+          >
+            <span className="grid h-8 w-8 place-items-center rounded-full bg-[image:var(--gradient-aurora)] text-[color:var(--primary-foreground)]">
               <Sparkles className="h-4 w-4" />
             </span>
             <span>
               Jihan<span className="text-aurora">.</span>
             </span>
           </Link>
-          <div className="hidden items-center gap-1 md:flex">
+          <div className="hidden items-center gap-1 md:flex lg:gap-5">
             {navLinks.map((l) => {
               const isActive = active === l.id;
               return (
                 <Link
                   key={l.id}
-                  to={l.id === "contact" ? contactPage : l.to}
-                  hash={"hash" in l ? l.hash : ""}
-                  className={`relative rounded-full px-3 py-1.5 text-sm transition-colors ${
+                  to={l.to}
+                  hash=""
+                  className={`relative inline-flex h-10 items-center rounded-full px-4 text-[15px] font-medium transition-colors lg:px-5 ${
                     isActive ? "text-foreground" : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
@@ -983,12 +967,12 @@ function Nav({
               );
             })}
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center justify-end gap-2">
             <ThemeToggle theme={theme} setTheme={setTheme} />
             <Link
               to={contactPage}
               hash="contact"
-              className="hidden rounded-full bg-[var(--gradient-aurora)] px-4 py-1.5 text-sm font-medium text-white shadow-[var(--shadow-glow-cyan)] transition-transform hover:scale-[1.03] sm:inline-flex [.theme-pink_&]:text-neutral-950"
+              className="hidden h-10 items-center rounded-full bg-[image:var(--gradient-aurora)] px-5 text-[15px] font-semibold text-neutral-950 shadow-[var(--shadow-glow-cyan)] transition-transform hover:scale-[1.03] sm:inline-flex"
             >
               Hire me
             </Link>
@@ -996,7 +980,7 @@ function Nav({
               type="button"
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
               onClick={() => setMobileOpen((v) => !v)}
-              className="grid h-9 w-9 place-items-center rounded-full glass md:hidden"
+              className="grid h-10 w-10 place-items-center rounded-full glass md:hidden"
             >
               {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
@@ -1014,8 +998,8 @@ function Nav({
             {navLinks.map((l) => (
               <Link
                 key={l.id}
-                to={l.id === "contact" ? contactPage : l.to}
-                hash={"hash" in l ? l.hash : ""}
+                to={l.to}
+                hash=""
                 onClick={() => setMobileOpen(false)}
                 className={`rounded-xl px-4 py-3 text-sm font-medium transition-colors ${
                   active === l.id
@@ -1030,7 +1014,7 @@ function Nav({
               to={contactPage}
               hash="contact"
               onClick={() => setMobileOpen(false)}
-              className="mt-2 rounded-full bg-[var(--gradient-aurora)] px-4 py-3 text-center text-sm font-semibold text-white [.theme-pink_&]:text-neutral-950"
+              className="mt-2 rounded-full bg-[image:var(--gradient-aurora)] px-4 py-3 text-center text-sm font-semibold text-neutral-950"
             >
               Hire me
             </Link>
@@ -1041,6 +1025,25 @@ function Nav({
   );
 }
 
+function CountUp({ value }: { value: string }) {
+  const [shown, setShown] = useState(value);
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const target = Number(value);
+    const decimals = value.split(".")[1]?.length ?? 0;
+    const start = performance.now();
+    let frame = 0;
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - start) / 900);
+      setShown((target * (1 - (1 - t) ** 3)).toFixed(decimals));
+      if (t < 1) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [value]);
+  return <>{shown}</>;
+}
+
 function Hero({ theme }: { theme: ThemeMode }) {
   const { scrollY } = useScroll();
   const y = useTransform(scrollY, [0, 600], [0, 150]);
@@ -1048,19 +1051,19 @@ function Hero({ theme }: { theme: ThemeMode }) {
   return (
     <section
       id="home"
-      className="relative flex min-h-screen items-center justify-center overflow-hidden pt-24"
+      className="relative flex min-h-screen items-center justify-center overflow-hidden pb-8 pt-28"
     >
       <motion.div style={{ y, opacity }} className="pointer-events-none absolute inset-0">
         <Hero3D theme={theme} />
       </motion.div>
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-background/70 via-background/40 to-background/90" />
       <div className="pointer-events-none absolute inset-0 grid-bg opacity-25 [mask-image:radial-gradient(ellipse_at_center,black_35%,transparent_80%)]" />
-      <div className="relative z-10 mx-auto max-w-5xl px-6 text-center">
+      <div className="relative z-10 mx-auto w-full max-w-6xl px-6 text-center">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="mx-auto inline-flex items-center gap-2 rounded-full glass px-4 py-1.5 text-xs font-medium text-muted-foreground"
+          className="mx-auto inline-flex items-center gap-2 rounded-full glass px-4 py-1.5 text-[13px] font-medium text-muted-foreground"
         >
           <span className="relative flex h-2 w-2">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyan opacity-75" />
@@ -1083,24 +1086,24 @@ function Hero({ theme }: { theme: ThemeMode }) {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.25 }}
-          className="mx-auto mt-6 max-w-2xl text-base text-muted-foreground sm:text-lg"
+          className="mx-auto mt-6 max-w-2xl text-base font-medium leading-relaxed text-foreground [text-shadow:0_1px_10px_var(--background)] sm:text-lg"
         >
           Mahasiswa Sistem Informasi yang mengolah data menjadi insight untuk mendukung keputusan
           bisnis. Fokus saya di
-          <span className="text-foreground"> Data Analytics</span>,
-          <span className="text-foreground"> Business Intelligence</span>, dan
-          <span className="text-foreground"> Business Analysis</span>.
+          <span className="font-bold"> Data Analytics</span>,
+          <span className="font-bold"> Business Intelligence</span>, dan
+          <span className="font-bold"> Business Analysis</span>.
         </motion.p>
 
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.4 }}
-          className="mt-10 flex flex-wrap items-center justify-center gap-3"
+          className="mt-8 flex flex-wrap items-center justify-center gap-3"
         >
           <a
             href="#projects"
-            className="group inline-flex items-center gap-2 rounded-full bg-[var(--gradient-aurora)] px-6 py-3 text-sm font-semibold text-white shadow-[var(--shadow-glow-cyan)] [.theme-pink_&]:text-neutral-950 transition-transform hover:scale-105"
+            className="group inline-flex items-center gap-2 rounded-full bg-[image:var(--gradient-aurora)] px-6 py-3 text-sm font-semibold text-neutral-950 shadow-[var(--shadow-glow-cyan)] transition-transform hover:scale-105"
           >
             View Projects{" "}
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -1117,7 +1120,7 @@ function Hero({ theme }: { theme: ThemeMode }) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1, delay: 0.6 }}
-          className="mt-8 flex items-center justify-center gap-4 text-muted-foreground"
+          className="mt-6 flex items-center justify-center gap-4 text-muted-foreground"
         >
           <a
             href={contactLinks.linkedin}
@@ -1152,18 +1155,33 @@ function Hero({ theme }: { theme: ThemeMode }) {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.75 }}
-          className="mt-14 grid grid-cols-2 gap-3 sm:grid-cols-4"
+          className="mx-auto mt-10 grid w-full max-w-5xl grid-cols-2 gap-px overflow-hidden rounded-3xl border border-border bg-border shadow-[var(--shadow-elevated)] sm:grid-cols-4"
         >
-          {stats.map((s) => (
-            <div
-              key={s.label}
-              className="group relative overflow-hidden rounded-2xl glass-strong p-5 text-left transition-all hover:-translate-y-1 hover:bg-white/[0.09]"
-            >
-              <div className={`font-display text-3xl font-bold ${s.color}`}>{s.value}</div>
-              <div className="mt-1 text-xs text-muted-foreground">{s.label}</div>
-              <div className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-[var(--gradient-aurora)] opacity-0 blur-3xl transition-opacity group-hover:opacity-30" />
-            </div>
-          ))}
+          {stats.map((s) => {
+            const content = (
+              <>
+                <s.icon className="h-5 w-5 text-cyan" />
+                <span className="mt-4 font-display text-4xl font-bold leading-none tabular-nums text-foreground">
+                  <CountUp value={s.value} />
+                </span>
+                <span className="mt-3 text-sm text-muted-foreground">{s.label}</span>
+              </>
+            );
+            const box = "flex flex-col items-center justify-center bg-background/90 px-6 py-6";
+            return s.to ? (
+              <Link
+                key={s.label}
+                to={s.to}
+                className={`${box} transition-colors hover:bg-background/70`}
+              >
+                {content}
+              </Link>
+            ) : (
+              <div key={s.label} className={box}>
+                {content}
+              </div>
+            );
+          })}
         </motion.div>
       </div>
     </section>
@@ -1184,7 +1202,7 @@ function SectionTitle({
   return (
     <Reveal>
       <div className="mb-12 max-w-3xl">
-        <div className="inline-flex items-center gap-2 rounded-full glass px-3 py-1 text-xs font-medium uppercase tracking-widest text-muted-foreground">
+        <div className="inline-flex items-center gap-2 rounded-full glass px-3 py-1 text-[13px] font-medium uppercase tracking-widest text-muted-foreground">
           <span className="h-1 w-1 rounded-full bg-cyan" /> {eyebrow}
         </div>
         <Heading className="mt-4 font-display text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
@@ -1208,7 +1226,7 @@ function About() {
                 <MapPin className="h-4 w-4" /> Jakarta, Indonesia
               </div>
               <p className="mt-5 text-lg leading-relaxed text-foreground/90">
-                Saya mahasiswa semester 6{" "}
+                Saya mahasiswa semester 7{" "}
                 <span className="text-aurora font-semibold">Sistem Informasi</span> di Universitas
                 Bakrie, dengan minat kuat pada analisis data dan menerjemahkan insight menjadi
                 strategi bisnis yang berdampak.
@@ -1231,7 +1249,7 @@ function About() {
                 ].map((t) => (
                   <span
                     key={t}
-                    className="rounded-full bg-white/5 px-3 py-1 text-xs text-foreground/80"
+                    className="rounded-full bg-white/5 px-3 py-1 text-[13px] text-foreground/80"
                   >
                     {t}
                   </span>
@@ -1244,7 +1262,7 @@ function About() {
             <Reveal delay={0.1}>
               <div className="rounded-3xl glass p-6">
                 <GraduationCap className="h-6 w-6 text-cyan" />
-                <div className="mt-3 text-xs uppercase tracking-widest text-muted-foreground">
+                <div className="mt-3 text-[13px] uppercase tracking-widest text-muted-foreground">
                   Education
                 </div>
                 <div className="mt-1 font-display text-xl font-semibold">Universitas Bakrie</div>
@@ -1252,7 +1270,7 @@ function About() {
                 <div className="mt-3 text-sm text-foreground/80">
                   Focus: Data Analysis & Business Intelligence
                 </div>
-                <div className="mt-3 inline-flex items-center gap-2 rounded-full bg-cyan/10 px-3 py-1 text-xs text-cyan">
+                <div className="mt-3 inline-flex items-center gap-2 rounded-full bg-cyan/10 px-3 py-1 text-[13px] text-cyan">
                   High Distinction · GPA 3.72
                 </div>
               </div>
@@ -1261,7 +1279,7 @@ function About() {
               <div className="relative overflow-hidden rounded-3xl glass p-6">
                 <div className="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-magenta/20 blur-3xl" />
                 <Briefcase className="h-6 w-6 text-magenta" />
-                <div className="mt-3 text-xs uppercase tracking-widest text-muted-foreground">
+                <div className="mt-3 text-[13px] uppercase tracking-widest text-muted-foreground">
                   Available · Open for
                 </div>
                 <div className="mt-1 font-display text-xl font-semibold">
@@ -1301,8 +1319,8 @@ function DocumentViewer({
           <div className="flex h-full min-h-0 flex-col">
             <div className="flex shrink-0 items-center justify-between gap-4 border-b border-border/60 px-5 py-4 sm:px-6">
               <div className="min-w-0">
-                <div className="text-xs font-mono uppercase tracking-widest text-muted-foreground">
-                  Document Preview
+                <div className="text-[13px] font-mono uppercase tracking-widest text-muted-foreground">
+                  Certificate
                 </div>
                 <h3 className="mt-1 truncate font-display text-lg font-semibold sm:text-xl">
                   {document.title}
@@ -1318,34 +1336,28 @@ function DocumentViewer({
               </button>
             </div>
 
-            <div className="min-h-0 flex-1 bg-black/20 p-3 sm:p-5">
-              {document.type === "Image" ? (
+            <div className="min-h-0 flex-1 overflow-y-auto bg-black/20 p-3 sm:p-5">
+              {document.images.map((src, i) => (
                 <img
-                  src={encodeAssetPath(document.file)}
-                  alt={document.title}
-                  className="h-full w-full rounded-2xl object-contain"
+                  key={src}
+                  src={src}
+                  alt={
+                    document.images.length > 1
+                      ? `${document.title}, halaman ${i + 1}`
+                      : document.title
+                  }
+                  className={`w-full rounded-2xl object-contain ${
+                    document.images.length > 1 ? "mb-4 h-auto" : "h-full"
+                  }`}
                 />
-              ) : (
-                <iframe
-                  title={document.title}
-                  src={`${encodeAssetPath(document.file)}#toolbar=0&navpanes=0&view=FitH`}
-                  className="h-full w-full rounded-2xl border-0 bg-white"
-                />
-              )}
+              ))}
             </div>
 
             <div className="flex shrink-0 flex-wrap items-center justify-end gap-2 border-t border-border/60 px-5 py-3 sm:px-6">
-              <a
-                href={encodeAssetPath(document.file)}
-                download
-                className="inline-flex items-center gap-2 rounded-full glass px-4 py-2 text-xs font-semibold transition-colors hover:bg-white/10"
-              >
-                <Download className="h-3.5 w-3.5" /> Download
-              </a>
               <button
                 type="button"
                 onClick={onClose}
-                className="inline-flex items-center gap-2 rounded-full bg-[var(--gradient-aurora)] px-4 py-2 text-xs font-semibold text-white shadow-[var(--shadow-glow-cyan)] transition-transform hover:scale-105 [.theme-pink_&]:text-neutral-950"
+                className="inline-flex items-center gap-2 rounded-full bg-[image:var(--gradient-aurora)] px-4 py-2 text-[13px] font-semibold text-neutral-950 shadow-[var(--shadow-glow-cyan)] transition-transform hover:scale-105"
               >
                 Close
               </button>
@@ -1368,14 +1380,28 @@ function CertificateThumbnail({ certificate }: { certificate: CertificateItem })
   );
 }
 
-function Experience() {
+function ImpactList({ items }: { items: string[] }) {
+  return (
+    <ul className="relative mt-5 space-y-3">
+      {items.map((line) => (
+        <li key={line} className="flex gap-3 leading-relaxed text-foreground/85">
+          <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan" />
+          {line}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function ExperiencePage() {
   const [selectedDocument, setSelectedDocument] = useState<PortfolioDocument | null>(null);
 
   return (
-    <>
-      <section id="experience" className="relative px-6 py-20 sm:py-24">
+    <PageShell page="experience">
+      <section className="relative px-6 pb-20 pt-36">
         <div className="mx-auto max-w-6xl">
           <SectionTitle
+            as="h1"
             eyebrow="Experience & Leadership"
             title="Building impact through data & people"
             desc="From data analytics internships to academic teaching and HR analytics leadership — a track record of turning structured thinking into measurable results."
@@ -1384,7 +1410,7 @@ function Experience() {
           <div className="relative">
             <div className="absolute bottom-8 left-5 top-8 hidden w-px bg-gradient-to-b from-cyan/50 via-magenta/35 to-transparent md:block" />
 
-            <div className="space-y-6">
+            <div className="space-y-8">
               {experiences.map((experience, index) => (
                 <Reveal key={experience.role} delay={index * 0.05}>
                   <div className="group relative md:pl-20">
@@ -1400,7 +1426,7 @@ function Experience() {
 
                       <div className="relative grid grid-cols-[minmax(0,1fr)_auto] items-start gap-4">
                         <div className="min-w-0">
-                          <div className="text-xs font-mono uppercase tracking-widest text-muted-foreground">
+                          <div className="text-[13px] font-mono uppercase tracking-widest text-muted-foreground">
                             {experience.period}
                           </div>
                           <h3 className="mt-2 font-display text-2xl font-semibold">
@@ -1415,7 +1441,7 @@ function Experience() {
                               </>
                             )}
                             {experience.status && (
-                              <span className="rounded-full bg-lime/10 px-2.5 py-0.5 text-xs font-medium text-lime">
+                              <span className="rounded-full bg-lime/10 px-2.5 py-0.5 text-[13px] font-medium text-lime">
                                 {experience.status}
                               </span>
                             )}
@@ -1424,20 +1450,21 @@ function Experience() {
                         <experience.icon className="h-6 w-6 shrink-0 text-foreground/40 md:hidden" />
                       </div>
 
-                      <ul className="relative mt-6 space-y-2">
-                        {experience.impact.map((line) => (
-                          <li key={line} className="flex gap-3 text-sm text-foreground/80">
-                            <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-cyan" />
-                            {line}
-                          </li>
-                        ))}
-                      </ul>
+                      <ImpactList items={experience.impact.slice(0, 2)} />
+                      {experience.impact.length > 2 && (
+                        <details className="relative mt-4">
+                          <summary className="cursor-pointer text-sm font-medium text-cyan">
+                            Lihat detail
+                          </summary>
+                          <ImpactList items={experience.impact.slice(2)} />
+                        </details>
+                      )}
 
                       <div className="relative mt-5 flex flex-wrap gap-1.5">
-                        {experience.tags.map((tag) => (
+                        {experience.tags.slice(0, 4).map((tag) => (
                           <span
                             key={tag}
-                            className="rounded-full bg-white/5 px-2.5 py-1 text-xs text-foreground/70"
+                            className="rounded-full bg-foreground/5 px-3 py-1 text-[13px] text-foreground/75"
                           >
                             {tag}
                           </span>
@@ -1448,10 +1475,10 @@ function Experience() {
                         <div className="relative mt-5 flex flex-wrap gap-2">
                           {experience.documents.map((document) => (
                             <button
-                              key={document.file}
+                              key={document.label}
                               type="button"
                               onClick={() => setSelectedDocument(document)}
-                              className="inline-flex items-center gap-2 rounded-full glass px-4 py-2 text-xs font-semibold transition-colors hover:bg-white/10"
+                              className="inline-flex items-center gap-2 rounded-full glass px-4 py-2 text-[13px] font-semibold transition-colors hover:bg-white/10"
                             >
                               <Eye className="h-3.5 w-3.5" />
                               {document.label}
@@ -1469,117 +1496,46 @@ function Experience() {
       </section>
 
       <DocumentViewer document={selectedDocument} onClose={() => setSelectedDocument(null)} />
-    </>
+    </PageShell>
   );
 }
 
 function CertificateCard({
   certificate,
   onView,
-  detailed = false,
 }: {
   certificate: CertificateItem;
   onView: (document: PortfolioDocument) => void;
-  detailed?: boolean;
 }) {
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-3xl glass-strong transition-all hover:-translate-y-1 hover:border-cyan/30">
-      <div className="relative aspect-[16/10] overflow-hidden border-b border-border/60 bg-white/[0.03]">
+    <article className="group flex h-full flex-col overflow-hidden rounded-3xl glass-strong transition-colors hover:border-cyan/30">
+      <div className="aspect-[16/11] overflow-hidden border-b border-border/60">
         <CertificateThumbnail certificate={certificate} />
-        <div className="absolute left-4 top-4 inline-flex max-w-[calc(100%-2rem)] items-center gap-1.5 rounded-full glass-strong px-3 py-1 text-xs font-medium">
-          <BadgeCheck className="h-3.5 w-3.5 shrink-0 text-lime" />
-          <span className="truncate">{certificate.issuer}</span>
-        </div>
       </div>
-
       <div className="flex flex-1 flex-col p-6">
-        <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono uppercase tracking-widest text-muted-foreground">
-          <span>{certificate.period}</span>
-          <span className="rounded-full bg-lime/10 px-2.5 py-1 normal-case tracking-normal text-lime">
-            {certificate.credential}
-          </span>
-        </div>
-
-        <h3 className="mt-4 font-display text-xl font-semibold leading-snug">
-          {certificate.title}
-        </h3>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{certificate.summary}</p>
-
-        {detailed && (
-          <details className="group/details mt-4 text-sm">
-            <summary className="cursor-pointer text-xs font-semibold text-foreground/80 transition-colors hover:text-cyan">
-              Details
-            </summary>
-            <ul className="mt-3 space-y-2.5">
-              {certificate.highlights.map((highlight) => (
-                <li key={highlight} className="flex gap-3 text-sm text-foreground/80">
-                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan" />
-                  <span>{highlight}</span>
-                </li>
-              ))}
-            </ul>
-          </details>
-        )}
-
-        <div className="mt-5 flex flex-wrap gap-1.5">
-          {certificate.skills.map((skill) => (
-            <span
-              key={skill}
-              className="rounded-full bg-white/5 px-2.5 py-1 text-xs text-foreground/70"
-            >
-              {skill}
-            </span>
-          ))}
-        </div>
-
-        <div className="mt-auto flex flex-wrap items-center gap-2 pt-7">
+        <h3 className="font-display text-lg font-semibold leading-snug">{certificate.title}</h3>
+        <p className="mt-2 text-sm text-muted-foreground">{certificate.issuer}</p>
+        <div className="mt-auto pt-6">
           <button
             type="button"
             onClick={() =>
               onView({
                 label: "View Certificate",
                 title: certificate.title,
-                file: certificate.file,
-                type: certificate.fileLabel,
+                images: certificate.images,
               })
             }
-            className="inline-flex items-center gap-2 rounded-full bg-[var(--gradient-aurora)] px-4 py-2 text-xs font-semibold text-white shadow-[var(--shadow-glow-cyan)] transition-transform hover:scale-105 [.theme-pink_&]:text-neutral-950"
+            className="inline-flex items-center gap-2 rounded-full glass px-4 py-2 text-[13px] font-semibold transition-colors hover:bg-foreground/10"
           >
-            <Eye className="h-3.5 w-3.5" /> View Certificate
+            <Eye className="h-4 w-4" /> View Certificate
           </button>
-
-          <a
-            href={encodeAssetPath(certificate.file)}
-            download
-            className="inline-flex items-center gap-2 rounded-full glass px-4 py-2 text-xs font-semibold transition-colors hover:bg-white/10"
-          >
-            <Download className="h-3.5 w-3.5" /> Download
-          </a>
-
-          {certificate.supportingFile && (
-            <button
-              type="button"
-              onClick={() =>
-                onView({
-                  label: certificate.supportingFileLabel ?? "Supporting File",
-                  title: `${certificate.title} - ${certificate.supportingFileLabel ?? "Supporting File"}`,
-                  file: certificate.supportingFile!,
-                  type: "PDF",
-                })
-              }
-              className="inline-flex items-center gap-2 rounded-full glass px-4 py-2 text-xs font-semibold transition-colors hover:bg-white/10"
-            >
-              <FileText className="h-3.5 w-3.5" />
-              {certificate.supportingFileLabel ?? "Supporting File"}
-            </button>
-          )}
         </div>
       </div>
     </article>
   );
 }
 
-function SeeAllLink({ to, children }: { to: "/projects" | "/certificates"; children: ReactNode }) {
+function SeeAllLink({ to, children }: { to: "/projects"; children: ReactNode }) {
   return (
     <Reveal>
       <div className="mt-10 flex justify-center">
@@ -1595,36 +1551,6 @@ function SeeAllLink({ to, children }: { to: "/projects" | "/certificates"; child
   );
 }
 
-function CertificateHighlights() {
-  const [selectedDocument, setSelectedDocument] = useState<PortfolioDocument | null>(null);
-  const highlights = homeCertificateTitles
-    .map((title) => certifications.find((c) => c.title === title))
-    .filter((c): c is CertificateItem => Boolean(c));
-
-  return (
-    <>
-      <section id="certificates" className="relative px-6 py-20 sm:py-24">
-        <div className="mx-auto max-w-6xl">
-          <SectionTitle
-            eyebrow="Certificates"
-            title="Verified learning & credentials"
-            desc="Selected credentials in data analysis and business intelligence."
-          />
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {highlights.map((certificate, index) => (
-              <Reveal key={certificate.title} delay={index * 0.05} className="h-full">
-                <CertificateCard certificate={certificate} onView={setSelectedDocument} />
-              </Reveal>
-            ))}
-          </div>
-          <SeeAllLink to="/certificates">See all {certifications.length} certificates</SeeAllLink>
-        </div>
-      </section>
-      <DocumentViewer document={selectedDocument} onClose={() => setSelectedDocument(null)} />
-    </>
-  );
-}
-
 const certificateFilters: ("All" | CertCategory)[] = [
   "All",
   "Applied Analytics",
@@ -1636,8 +1562,9 @@ const certificateFilters: ("All" | CertCategory)[] = [
 export function CertificatesPage() {
   const [filter, setFilter] = useState<"All" | CertCategory>("All");
   const [selectedDocument, setSelectedDocument] = useState<PortfolioDocument | null>(null);
-  const visible =
-    filter === "All" ? certifications : certifications.filter((c) => c.category === filter);
+  const top = certifications.filter((c) => topCertificateTitles.includes(c.title));
+  const rest = certifications.filter((c) => !topCertificateTitles.includes(c.title));
+  const visible = filter === "All" ? rest : rest.filter((c) => c.category === filter);
 
   return (
     <PageShell page="certificates">
@@ -1649,12 +1576,19 @@ export function CertificatesPage() {
             title="Certificates & credentials"
             desc="Every credential in data analysis, business intelligence, data science, and systems analysis. Select View Certificate to preview the document."
           />
+          <h2 className="mb-6 font-display text-2xl font-semibold">Paling relevan</h2>
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {top.map((certificate, i) => (
+              <Reveal key={certificate.title} delay={(i % 3) * 0.06} className="h-full">
+                <CertificateCard certificate={certificate} onView={setSelectedDocument} />
+              </Reveal>
+            ))}
+          </div>
+          <h2 className="mb-6 mt-20 font-display text-2xl font-semibold">Sertifikat lainnya</h2>
           <div className="mb-8 flex flex-wrap gap-2">
             {certificateFilters.map((name) => {
               const count =
-                name === "All"
-                  ? certifications.length
-                  : certifications.filter((c) => c.category === name).length;
+                name === "All" ? rest.length : rest.filter((c) => c.category === name).length;
               return (
                 <button
                   key={name}
@@ -1672,13 +1606,12 @@ export function CertificatesPage() {
               );
             })}
           </div>
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {visible.map((certificate) => (
               <CertificateCard
                 key={`${certificate.title}-${certificate.issuer}`}
                 certificate={certificate}
                 onView={setSelectedDocument}
-                detailed
               />
             ))}
           </div>
@@ -1689,27 +1622,139 @@ export function CertificatesPage() {
   );
 }
 
+const projectFlows: Record<
+  string,
+  { label: string; icon?: LucideIcon; brand?: keyof typeof brandIcons }[]
+> = {
+  "workflow-ai-n8n": [
+    { label: "Telegram", icon: Send },
+    { label: "AI Agent", icon: Bot },
+    { label: "Google Sheets", icon: FileSpreadsheet },
+    { label: "Gmail", icon: Mail },
+  ],
+  "selenium-automation-testing": [
+    { label: "Pytest", brand: "python" },
+    { label: "Selenium", brand: "selenium" },
+    { label: "LambdaTest", icon: Globe },
+    { label: "Hasil tes", icon: Check },
+  ],
+};
+
+function ProjectVisual({ p }: { p: Project }) {
+  if (p.image) {
+    return (
+      <img
+        src={p.image}
+        alt={p.title}
+        className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+        loading="lazy"
+      />
+    );
+  }
+  const flow = projectFlows[p.slug] ?? [];
+  return (
+    <div className="absolute inset-0 grid place-items-center bg-gradient-to-br from-cyan/20 via-violet/15 to-magenta/20 grid-bg">
+      <div className="relative grid w-full grid-cols-4 px-3">
+        <span className="absolute left-[14%] right-[14%] top-5 h-0.5 bg-foreground/30" />
+        {flow.map((n) => (
+          <span key={n.label} className="relative flex flex-col items-center gap-2 text-center">
+            <span className="grid h-10 w-10 place-items-center rounded-xl border border-border bg-background text-cyan">
+              {n.brand ? (
+                <BrandIcon name={n.brand} className="h-5 w-5" />
+              ) : (
+                n.icon && <n.icon className="h-5 w-5" />
+              )}
+            </span>
+            <span className="text-[13px] font-medium leading-tight text-foreground/85">
+              {n.label}
+            </span>
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function BrowserFrame({ children }: { children: ReactNode }) {
+  return (
+    <div className="overflow-hidden rounded-2xl border border-border bg-background shadow-[var(--shadow-elevated)]">
+      <div className="flex items-center gap-1.5 border-b border-border px-4 py-3">
+        <span className="h-2.5 w-2.5 rounded-full bg-magenta/70" />
+        <span className="h-2.5 w-2.5 rounded-full bg-violet/70" />
+        <span className="h-2.5 w-2.5 rounded-full bg-cyan/70" />
+      </div>
+      {children}
+    </div>
+  );
+}
+
+function ProjectShowcase({ p, index, onOpen }: { p: Project; index: number; onOpen: () => void }) {
+  return (
+    <article className="group relative grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
+      <button
+        type="button"
+        onClick={onOpen}
+        aria-label={`Buka case study ${p.title}`}
+        className={`relative block w-full text-left lg:col-span-7 ${index % 2 ? "lg:order-2" : ""}`}
+      >
+        <span className="pointer-events-none absolute -inset-6 rounded-[2.5rem] bg-[image:var(--gradient-aurora)] opacity-20 blur-3xl transition-opacity duration-500 group-hover:opacity-35" />
+        <span className="relative block transition-transform duration-500 group-hover:-translate-y-1.5">
+          <BrowserFrame>
+            <span className="relative block aspect-[16/9] overflow-hidden">
+              <ProjectVisual p={p} />
+            </span>
+          </BrowserFrame>
+        </span>
+      </button>
+      <div className="lg:col-span-5">
+        <div className="flex items-center gap-3 text-sm text-muted-foreground">
+          <span className="font-display text-5xl font-bold text-aurora">0{index + 1}</span>
+          <span className="flex items-center gap-2">
+            <p.icon className="h-4 w-4 text-cyan" /> {p.category}
+          </span>
+        </div>
+        <h2 className="mt-4 font-display text-3xl font-bold leading-tight">{p.title}</h2>
+        <p className="mt-4 leading-relaxed text-foreground/80">{p.desc}</p>
+        {p.highlight && (
+          <div className="mt-5 inline-flex items-center gap-2 rounded-full bg-lime/10 px-4 py-2 text-sm font-semibold text-lime">
+            <TrendingUp className="h-4 w-4" /> {p.highlight}
+          </div>
+        )}
+        <div className="mt-5 text-sm text-muted-foreground">{p.tags.slice(0, 3).join(" · ")}</div>
+        <div className="mt-7 flex flex-wrap gap-3">
+          <button
+            type="button"
+            onClick={onOpen}
+            className="inline-flex items-center gap-2 rounded-full bg-[image:var(--gradient-aurora)] px-5 py-2.5 text-sm font-semibold text-neutral-950 transition-transform hover:scale-105"
+          >
+            <Eye className="h-4 w-4" /> Case Study
+          </button>
+          {p.live && (
+            <a
+              href={p.live}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-full glass px-5 py-2.5 text-sm font-semibold transition-colors hover:bg-foreground/10"
+            >
+              {projectLinkLabel(p)} <ExternalLink className="h-4 w-4" />
+            </a>
+          )}
+        </div>
+      </div>
+    </article>
+  );
+}
+
 function ProjectCard({ p, onOpen }: { p: Project; onOpen: () => void }) {
   const highlight = p.highlight;
 
   return (
-    <div className="group relative h-full overflow-hidden rounded-3xl glass-strong transition-all hover:-translate-y-2 hover:border-cyan/30 hover:shadow-[0_0_40px_-8px_oklch(0.85_0.16_200/0.35)]">
+    <div className="group relative flex h-full flex-col overflow-hidden rounded-3xl glass-strong transition-all hover:-translate-y-2 hover:border-cyan/30 hover:shadow-[0_0_40px_-8px_oklch(0.85_0.16_200/0.35)]">
       <button onClick={onOpen} className="block w-full text-left">
         <div className="relative aspect-[16/10] overflow-hidden">
-          {p.image ? (
-            <img
-              src={p.image}
-              alt={p.title}
-              className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
-              loading="lazy"
-            />
-          ) : (
-            <div className="absolute inset-0 grid place-items-center bg-gradient-to-br from-cyan/15 via-violet/15 to-magenta/15">
-              <p.icon className="h-14 w-14 text-foreground/30" />
-            </div>
-          )}
-          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/30 to-transparent" />
-          <div className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full glass px-3 py-1 text-xs">
+          <ProjectVisual p={p} />
+          <div className="absolute inset-0 bg-gradient-to-t from-background/60 via-transparent to-transparent" />
+          <div className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-border bg-background/90 px-3 py-1.5 text-[13px] font-medium">
             <p.icon className="h-3 w-3 text-cyan" /> {p.category}
           </div>
         </div>
@@ -1719,16 +1764,16 @@ function ProjectCard({ p, onOpen }: { p: Project; onOpen: () => void }) {
           </h3>
           <p className="mt-2 line-clamp-2 text-sm text-muted-foreground">{p.desc}</p>
           {highlight && (
-            <div className="mt-4 inline-flex items-center gap-2 rounded-full bg-lime/10 px-3 py-1 text-xs font-semibold text-lime">
+            <div className="mt-4 inline-flex items-center gap-2 rounded-full bg-lime/10 px-3 py-1 text-[13px] font-semibold text-lime">
               <TrendingUp className="h-3.5 w-3.5" />
               {highlight}
             </div>
           )}
           <div className="mt-4 flex flex-wrap gap-1.5">
-            {p.tags.slice(0, 4).map((t) => (
+            {p.tags.slice(0, 3).map((t) => (
               <span
                 key={t}
-                className="rounded-full bg-white/5 px-2 py-0.5 text-[11px] text-foreground/70"
+                className="rounded-full bg-foreground/5 px-3 py-1 text-[13px] text-foreground/75"
               >
                 {t}
               </span>
@@ -1736,10 +1781,10 @@ function ProjectCard({ p, onOpen }: { p: Project; onOpen: () => void }) {
           </div>
         </div>
       </button>
-      <div className="flex flex-wrap items-center gap-2 px-6 pb-6">
+      <div className="mt-auto flex flex-wrap items-center gap-2 px-6 pb-6">
         <button
           onClick={onOpen}
-          className="inline-flex items-center gap-1.5 rounded-full bg-white/5 px-3 py-1.5 text-xs font-medium text-foreground/85 transition-colors hover:bg-white/10"
+          className="inline-flex items-center gap-1.5 rounded-full bg-white/5 px-4 py-2 text-[13px] font-medium text-foreground/85 transition-colors hover:bg-white/10"
         >
           <Eye className="h-3 w-3" /> Case Study
         </button>
@@ -1749,7 +1794,7 @@ function ProjectCard({ p, onOpen }: { p: Project; onOpen: () => void }) {
             target="_blank"
             rel="noreferrer"
             onClick={(e: MouseEvent<HTMLAnchorElement>) => e.stopPropagation()}
-            className="inline-flex items-center gap-1.5 rounded-full bg-[var(--gradient-aurora)] px-3 py-1.5 text-xs font-semibold text-white shadow-[var(--shadow-glow-cyan)] [.theme-pink_&]:text-neutral-950 transition-transform hover:scale-105"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[image:var(--gradient-aurora)] px-4 py-2 text-[13px] font-semibold text-neutral-950 shadow-[var(--shadow-glow-cyan)] transition-transform hover:scale-105"
           >
             {projectLinkLabel(p)} <ExternalLink className="h-3 w-3" />
           </a>
@@ -1795,7 +1840,7 @@ function Projects({ onOpen }: { onOpen: (p: Project) => void }) {
                 <div className="absolute inset-0 bg-gradient-to-r from-background/80 via-background/0 to-background/0" />
               </button>
               <div className="relative p-8 md:p-12">
-                <div className="inline-flex items-center gap-2 rounded-full bg-cyan/10 px-3 py-1 text-xs font-medium text-cyan">
+                <div className="inline-flex items-center gap-2 rounded-full bg-cyan/10 px-3 py-1 text-[13px] font-medium text-cyan">
                   <Sparkles className="h-3 w-3" /> Best Project · Featured Case Study
                 </div>
                 <h3 className="mt-4 font-display text-3xl font-bold sm:text-4xl">
@@ -1828,9 +1873,9 @@ function Projects({ onOpen }: { onOpen: (p: Project) => void }) {
                     },
                   ].map((c) => (
                     <div key={c.k} className="rounded-xl bg-white/5 p-3">
-                      <div className="font-mono text-xs text-cyan">{c.k}</div>
+                      <div className="font-mono text-[13px] text-cyan">{c.k}</div>
                       <div className="mt-1 text-sm font-semibold">{c.t}</div>
-                      <div className="mt-1 text-xs text-muted-foreground">{c.d}</div>
+                      <div className="mt-1 text-[13px] text-muted-foreground">{c.d}</div>
                     </div>
                   ))}
                 </div>
@@ -1847,7 +1892,7 @@ function Projects({ onOpen }: { onOpen: (p: Project) => void }) {
                       href={featured.live}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full bg-[var(--gradient-aurora)] px-5 py-2.5 text-sm font-semibold text-white shadow-[var(--shadow-glow-cyan)] [.theme-pink_&]:text-neutral-950 transition-transform hover:scale-105"
+                      className="inline-flex items-center gap-2 rounded-full bg-[image:var(--gradient-aurora)] px-5 py-2.5 text-sm font-semibold text-neutral-950 shadow-[var(--shadow-glow-cyan)] transition-transform hover:scale-105"
                     >
                       {projectLinkLabel(featured)} <ExternalLink className="h-4 w-4" />
                     </a>
@@ -1860,7 +1905,7 @@ function Projects({ onOpen }: { onOpen: (p: Project) => void }) {
 
         <div id="project-grid" className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {selected.map((p, i) => (
-            <Reveal key={p.slug} delay={i * 0.05}>
+            <Reveal key={p.slug} delay={i * 0.06} className="h-full">
               <ProjectCard p={p} onOpen={() => onOpen(p)} />
             </Reveal>
           ))}
@@ -1874,6 +1919,10 @@ function Projects({ onOpen }: { onOpen: (p: Project) => void }) {
 
 export function ProjectsPage() {
   const [openProject, setOpenProject] = useState<Project | null>(null);
+  const [group, setGroup] = useState<"Semua" | ProjectGroup>("Semua");
+  const mainSlugs = ["webgis-yogyakarta", ...homeProjectSlugs];
+  const main = projects.filter((p) => mainSlugs.includes(p.slug));
+  const others = projects.filter((p) => !mainSlugs.includes(p.slug));
 
   return (
     <PageShell page="projects">
@@ -1885,10 +1934,58 @@ export function ProjectsPage() {
             title="Projects & case studies"
             desc="Semua project data analytics, business intelligence, GIS, dan digital product. Klik Case Study untuk membaca masalah, pendekatan, dan hasilnya."
           />
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {projects.map((p) => (
-              <ProjectCard key={p.slug} p={p} onOpen={() => setOpenProject(p)} />
+          <div className="space-y-24">
+            {main.map((p, i) => (
+              <Reveal key={p.slug}>
+                <ProjectShowcase p={p} index={i} onOpen={() => setOpenProject(p)} />
+              </Reveal>
             ))}
+          </div>
+          <h2 className="mt-28 font-display text-3xl font-bold">Project lainnya</h2>
+          <div className="mb-8 mt-6 flex flex-wrap gap-2">
+            {[{ name: "Semua" as const, icon: Sparkles }, ...projectGroups]
+              .filter((g) => g.name === "Semua" || others.some((p) => p.group === g.name))
+              .map((g) => (
+                <button
+                  key={g.name}
+                  type="button"
+                  aria-pressed={group === g.name}
+                  onClick={() => setGroup(g.name)}
+                  className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-colors ${
+                    group === g.name
+                      ? "bg-foreground text-background"
+                      : "glass text-foreground/80 hover:bg-foreground/10"
+                  }`}
+                >
+                  <g.icon className="h-4 w-4" /> {g.name}
+                </button>
+              ))}
+          </div>
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {others
+              .filter((p) => group === "Semua" || p.group === group)
+              .map((p) => (
+                <button
+                  key={p.slug}
+                  type="button"
+                  onClick={() => setOpenProject(p)}
+                  className="group flex h-full flex-col overflow-hidden rounded-2xl glass-strong text-left transition-all hover:-translate-y-1 hover:border-cyan/30"
+                >
+                  <span className="relative block aspect-[16/11] w-full overflow-hidden border-b border-border">
+                    <ProjectVisual p={p} />
+                  </span>
+                  <span className="flex flex-1 flex-col p-5">
+                    <span className="font-display text-lg font-semibold leading-snug">
+                      {p.title}
+                    </span>
+                    <span className="mt-1.5 text-sm text-muted-foreground">{p.category}</span>
+                    <span className="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-medium text-cyan">
+                      Case Study{" "}
+                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                    </span>
+                  </span>
+                </button>
+              ))}
           </div>
         </div>
       </section>
@@ -1901,116 +1998,241 @@ export function ProjectsPage() {
   );
 }
 
-function MarqueeRow({ items, reverse = false }: { items: string[]; reverse?: boolean }) {
+function BrandIcon({ name, className }: { name: keyof typeof brandIcons; className?: string }) {
   return (
-    <div className="overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
-      <div
-        className="flex w-max gap-10 whitespace-nowrap font-display text-2xl font-semibold text-foreground/30 sm:text-3xl"
-        style={{
-          animation: `marquee ${reverse ? "50s" : "40s"} linear infinite${reverse ? " reverse" : ""}`,
-        }}
-      >
-        {[...items, ...items].map((s, i) => (
-          <span key={i} className="flex items-center gap-10">
-            {s}
-            <span className="h-1.5 w-1.5 rounded-full bg-cyan/60" />
-          </span>
-        ))}
-      </div>
-    </div>
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+      <path d={brandIcons[name]} />
+    </svg>
   );
 }
 
 function Skills() {
+  const maxGroup = Math.max(
+    ...projectGroups.map((g) => projects.filter((p) => p.group === g.name).length),
+  );
   return (
     <section id="skills" className="relative px-6 py-20 sm:py-24">
       <div className="mx-auto max-w-6xl">
         <SectionTitle
           eyebrow="Skills"
-          title="Stack, tools & analytical methods"
-          desc="Pandangan menyeluruh dari bahasa teknis, platform analitik, hingga metode kerja berorientasi bisnis."
+          title="Tools & cara kerja saya"
+          desc="Alat yang saya pakai, dan langkah yang saya ikuti dari data mentah sampai rekomendasi."
         />
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-          {skillGroups.map((g, i) => (
-            <Reveal key={g.title} delay={i * 0.05}>
-              <div className="group h-full rounded-3xl glass-strong p-6 transition-all hover:-translate-y-1 hover:border-cyan/30">
-                <div className="grid h-10 w-10 place-items-center rounded-xl bg-[var(--gradient-aurora)] text-[color:var(--primary-foreground)]">
-                  <g.icon className="h-5 w-5" />
-                </div>
-                <div className="mt-4 font-display text-lg font-semibold">{g.title}</div>
-                <div className="mt-3 flex flex-wrap gap-1.5">
-                  {g.items.map((it) => (
-                    <span
-                      key={it}
-                      className="rounded-full bg-white/5 px-2.5 py-1 text-xs text-foreground/80 transition-colors hover:bg-white/10 hover:text-foreground"
-                    >
-                      {it}
+        <div className="grid gap-6 lg:grid-cols-[1.7fr_1fr]">
+          <Reveal className="h-full">
+            <div className="grid h-full grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+              {tools.map((t) => {
+                const used = projects.filter((p) =>
+                  p.caseStudy.tools.includes(t.match ?? t.name),
+                ).length;
+                return (
+                  <div
+                    key={t.name}
+                    className="flex flex-col rounded-2xl glass-strong p-5 transition-all hover:-translate-y-1 hover:border-cyan/30"
+                  >
+                    <span className={toolColors[t.kind]}>
+                      {t.brand ? (
+                        <BrandIcon name={t.brand} className="h-9 w-9" />
+                      ) : (
+                        t.icon && <t.icon className="h-9 w-9" strokeWidth={1.6} />
+                      )}
                     </span>
-                  ))}
-                </div>
+                    <span className="mt-5 font-display font-semibold leading-tight">{t.name}</span>
+                    <span className="mt-1 text-[13px] text-muted-foreground">
+                      {used > 0 ? `Dipakai di ${used} project` : t.kind}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          </Reveal>
+          <Reveal className="h-full">
+            <div className="flex h-full flex-col rounded-3xl glass-strong p-7">
+              <h3 className="font-display text-lg font-semibold">
+                {projects.length} project, paling banyak data
+              </h3>
+              <p className="mt-1 text-sm text-muted-foreground">Jumlah project per bidang</p>
+              <div className="mt-8 flex flex-1 flex-col justify-around gap-6">
+                {projectGroups.map((g) => {
+                  const n = projects.filter((p) => p.group === g.name).length;
+                  return (
+                    <div key={g.name} title={`${g.name}: ${n} project`}>
+                      <div className="flex items-center justify-between text-sm">
+                        <span className="flex items-center gap-2 text-foreground/85">
+                          <g.icon className="h-4 w-4 text-muted-foreground" /> {g.name}
+                        </span>
+                        <span className="font-display text-lg font-semibold">{n}</span>
+                      </div>
+                      <div
+                        className="mt-2 h-3 rounded-r bg-cyan"
+                        style={{ width: `${(n / maxGroup) * 100}%` }}
+                      />
+                    </div>
+                  );
+                })}
               </div>
-            </Reveal>
-          ))}
+            </div>
+          </Reveal>
         </div>
-      </div>
 
-      <div className="relative mt-20 space-y-4 border-y border-border/60 py-8">
-        <MarqueeRow items={marqueeRow1} />
-        <MarqueeRow items={marqueeRow2} reverse />
+        <Reveal>
+          <div className="mt-6 rounded-3xl glass-strong p-7">
+            <h3 className="font-display text-lg font-semibold">Dari data mentah ke rekomendasi</h3>
+            <ol className="mt-7 grid gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-6">
+              {workSteps.map((step, i) => (
+                <li key={step.title} className="relative">
+                  {i < workSteps.length - 1 && (
+                    <span className="absolute left-14 right-0 top-6 hidden h-px bg-gradient-to-r from-cyan/60 to-violet/40 lg:block" />
+                  )}
+                  <span className="relative grid h-12 w-12 place-items-center rounded-2xl bg-[image:var(--gradient-aurora)] text-neutral-950">
+                    <step.icon className="h-6 w-6" />
+                  </span>
+                  <span className="mt-4 block font-display font-semibold">{step.title}</span>
+                  <span className="mt-1 block text-[13px] leading-relaxed text-muted-foreground">
+                    {step.items.join(", ")}
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </Reveal>
       </div>
     </section>
   );
 }
 
-function Contact() {
+function PeekingBear() {
   return (
-    <section id="contact" className="relative px-6 py-20 sm:py-24">
-      <div className="mx-auto max-w-5xl">
-        <Reveal>
-          <div className="relative overflow-hidden rounded-[2rem] glass-strong p-10 sm:p-16">
+    <svg viewBox="0 0 220 130" className="h-full w-full" aria-hidden="true">
+      <defs>
+        <linearGradient id="bear-fur" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="var(--brand-cyan)" />
+          <stop offset="0.55" stopColor="var(--brand-violet)" />
+          <stop offset="1" stopColor="var(--brand-magenta)" />
+        </linearGradient>
+      </defs>
+      <g fill="url(#bear-fur)">
+        <circle cx="58" cy="40" r="25" />
+        <circle cx="162" cy="40" r="25" />
+        <ellipse cx="110" cy="96" rx="82" ry="76" />
+      </g>
+      <circle cx="58" cy="40" r="12" fill="#fff" opacity="0.35" />
+      <circle cx="162" cy="40" r="12" fill="#fff" opacity="0.35" />
+      <circle cx="82" cy="80" r="9" fill="#12101f" />
+      <circle cx="138" cy="80" r="9" fill="#12101f" />
+      <circle cx="85" cy="77" r="3" fill="#fff" />
+      <circle cx="141" cy="77" r="3" fill="#fff" />
+      <ellipse cx="62" cy="99" rx="11" ry="7" fill="#fff" opacity="0.4" />
+      <ellipse cx="158" cy="99" rx="11" ry="7" fill="#fff" opacity="0.4" />
+      <ellipse cx="110" cy="93" rx="7" ry="5" fill="#12101f" />
+      <path
+        d="M100 102q5 7 10 0q5 7 10 0"
+        fill="none"
+        stroke="#12101f"
+        strokeWidth="3"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+function Contact() {
+  const email = contactLinks.email.replace("mailto:", "").split("?")[0];
+  const [copied, setCopied] = useState(false);
+  const copyEmail = async () => {
+    await navigator.clipboard.writeText(email);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+  const cards = [
+    {
+      label: "LinkedIn",
+      value: "Jihan Nabilah Rahman",
+      icon: Linkedin,
+      href: contactLinks.linkedin,
+    },
+    { label: "GitHub", value: "@Jihanablh", icon: Github, href: contactLinks.github },
+  ];
+  return (
+    <section id="contact" className="relative px-6 pb-20 pt-36 sm:pb-24 sm:pt-40">
+      <div className="mx-auto max-w-6xl">
+        <div className="relative">
+          <div className="absolute -top-[106px] right-8 h-[106px] w-[180px] sm:right-24 sm:-top-[130px] sm:h-[130px] sm:w-[220px]">
+            <PeekingBear />
+          </div>
+          <div className="relative overflow-hidden rounded-[2rem] border border-border bg-card p-8 shadow-[var(--shadow-elevated)] sm:p-14">
             <div className="absolute -left-20 -top-20 h-72 w-72 rounded-full bg-cyan/30 blur-3xl" />
-            <div className="absolute -bottom-32 -right-20 h-96 w-96 rounded-full bg-magenta/30 blur-3xl" />
-            <div className="relative">
-              <div className="inline-flex items-center gap-2 rounded-full glass px-3 py-1 text-xs uppercase tracking-widest text-muted-foreground">
-                <span className="h-1 w-1 rounded-full bg-lime" /> Let's connect
+            <div className="absolute -bottom-32 -right-20 h-96 w-96 rounded-full bg-magenta/35 blur-3xl" />
+            <div className="absolute inset-0 grid-bg opacity-50" />
+            <div className="relative grid items-center gap-12 lg:grid-cols-[1.25fr_1fr]">
+              <div>
+                <div className="inline-flex items-center gap-2 rounded-full border border-lime/30 bg-background/85 px-4 py-1.5 text-sm font-medium text-lime">
+                  <span className="h-2 w-2 rounded-full bg-lime" /> Terbuka untuk magang & kerja
+                </div>
+                <h2 className="mt-6 font-display text-4xl font-bold leading-tight sm:text-6xl">
+                  Got a data problem? <br />
+                  <span className="text-aurora">Let's solve it together.</span>
+                </h2>
+                <p className="mt-5 max-w-xl text-lg text-muted-foreground">
+                  Saya terbuka untuk peluang sebagai Data Analyst, Business Analyst, atau People
+                  Analytics.
+                </p>
               </div>
-              <h2 className="mt-5 font-display text-4xl font-bold leading-tight sm:text-6xl">
-                Got a data problem? <br />
-                <span className="text-aurora">Let's solve it together.</span>
-              </h2>
-              <p className="mt-5 max-w-xl text-muted-foreground">
-                Saya terbuka untuk peluang sebagai Data Analyst, Business Analyst, atau People
-                Analytics. Ayo ngobrol soal projek, magang, atau kolaborasi.
-              </p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <a
-                  href={contactLinks.email}
-                  className="group inline-flex items-center gap-2 rounded-full bg-[var(--gradient-aurora)] px-6 py-3 text-sm font-semibold text-white shadow-[var(--shadow-glow-magenta)] [.theme-pink_&]:text-neutral-950 transition-transform hover:scale-105"
-                >
-                  <Mail className="h-4 w-4" /> Send an email{" "}
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </a>
-                <a
-                  href={contactLinks.linkedin}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full glass px-6 py-3 text-sm font-semibold transition-colors hover:bg-white/10"
-                >
-                  <Linkedin className="h-4 w-4" /> LinkedIn
-                </a>
-                <a
-                  href={contactLinks.github}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full glass px-6 py-3 text-sm font-semibold transition-colors hover:bg-white/10"
-                >
-                  <Github className="h-4 w-4" /> GitHub
-                </a>
+              <div className="space-y-4">
+                <div className="rounded-2xl border border-border bg-background/70 p-5">
+                  <div className="flex items-center gap-4">
+                    <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-[image:var(--gradient-aurora)] text-neutral-950">
+                      <Mail className="h-6 w-6" />
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block text-sm text-muted-foreground">Email</span>
+                      <span className="block break-all font-medium">{email}</span>
+                    </span>
+                  </div>
+                  <div className="mt-5 flex flex-wrap gap-2">
+                    <a
+                      href={contactLinks.email}
+                      className="inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[image:var(--gradient-aurora)] px-5 py-2.5 text-sm font-semibold text-neutral-950 transition-transform hover:scale-[1.03]"
+                    >
+                      Send an email <ArrowRight className="h-4 w-4" />
+                    </a>
+                    <button
+                      type="button"
+                      onClick={copyEmail}
+                      className="inline-flex items-center gap-2 rounded-full glass px-4 py-2.5 text-sm font-medium transition-colors hover:bg-foreground/10"
+                    >
+                      {copied ? (
+                        <Check className="h-4 w-4 text-lime" />
+                      ) : (
+                        <Copy className="h-4 w-4" />
+                      )}
+                      {copied ? "Tersalin" : "Salin"}
+                    </button>
+                  </div>
+                </div>
+                {cards.map((c) => (
+                  <a
+                    key={c.label}
+                    href={c.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="group flex items-center gap-4 rounded-2xl border border-border bg-background/70 p-5 transition-all hover:-translate-y-0.5 hover:border-cyan/40"
+                  >
+                    <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-foreground/10">
+                      <c.icon className="h-6 w-6" />
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-sm text-muted-foreground">{c.label}</span>
+                      <span className="block font-medium">{c.value}</span>
+                    </span>
+                    <ArrowUpRight className="h-5 w-5 text-muted-foreground transition-colors group-hover:text-cyan" />
+                  </a>
+                ))}
               </div>
             </div>
           </div>
-        </Reveal>
-        <footer className="mt-12 flex flex-col items-center justify-between gap-3 text-xs text-muted-foreground sm:flex-row">
+        </div>
+        <footer className="mt-12 flex flex-col items-center justify-between gap-3 text-[13px] text-muted-foreground sm:flex-row">
           <div>
             © {new Date().getFullYear()} Jihan Nabilah Rahman — Built with curiosity & data.
           </div>
@@ -2041,8 +2263,6 @@ export function HomePage() {
     <PageShell page="home">
       <About />
       <Projects onOpen={setOpenProject} />
-      <Experience />
-      <CertificateHighlights />
       <Skills />
       <ProjectModal
         project={openProject}

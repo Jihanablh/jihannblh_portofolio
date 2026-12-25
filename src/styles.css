@@ -102,6 +102,13 @@
 
 /* PINK MODE — soft, cute, but readable. Dark text on warm pink. */
 :root.theme-pink {
+  /* Deeper steps of the same gradient, so gradient text stays readable on pink. */
+  --gradient-aurora-text: linear-gradient(
+    135deg,
+    oklch(0.58 0.21 15) 0%,
+    oklch(0.52 0.24 350) 50%,
+    oklch(0.48 0.22 305) 100%
+  );
   --background: oklch(0.96 0.04 350);
   --foreground: oklch(0.22 0.06 340);
   --card: oklch(1 0 0 / 0.7);
@@ -120,10 +127,10 @@
   --input: oklch(0.22 0.06 340 / 0.12);
   --ring: oklch(0.68 0.22 350);
 
-  --brand-cyan: oklch(0.58 0.18 220);
-  --brand-magenta: oklch(0.6 0.24 350);
+  --brand-cyan: oklch(0.46 0.13 240);
+  --brand-magenta: oklch(0.52 0.22 350);
   --brand-violet: oklch(0.55 0.22 300);
-  --brand-lime: oklch(0.62 0.18 150);
+  --brand-lime: oklch(0.42 0.12 150);
 
   --gradient-aurora: linear-gradient(
     135deg,
@@ -223,7 +230,7 @@
 }
 
 @utility text-aurora {
-  background: var(--gradient-aurora);
+  background: var(--gradient-aurora-text, var(--gradient-aurora));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
