@@ -30,7 +30,7 @@ export type Project = {
   title: string;
   category: string;
   desc: string;
-  image: string;
+  image?: string;
   tags: string[];
   live?: string;
   linkLabel?: string;
@@ -41,6 +41,12 @@ export type Project = {
   caseStudy: CaseStudy;
 };
 
+export const projectLinkLabel = (project: Project) =>
+  project.linkLabel ??
+  (project.live?.startsWith("https://github.com/")
+    ? "View GitHub"
+    : "Live Demo");
+
 export const projects: Project[] = [
   {
     slug: "webgis-yogyakarta",
@@ -48,7 +54,7 @@ export const projects: Project[] = [
     category: "WebGIS · Spatial Data",
     desc: "WebGIS interaktif untuk informasi spasial dan visualisasi data wilayah Yogyakarta.",
     image:
-      "https://jihannabilah.vercel.app/images_projects_gis_analyst/webgisyogya_dashboard.png",
+      "/images_projects_gis_analyst/webgisyogya_dashboard.webp",
     tags: ["WebGIS", "Leaflet", "Spatial Analysis", "Mapping"],
     live: "https://webgisyogyakarta.vercel.app/",
     featured: true,
@@ -77,7 +83,7 @@ export const projects: Project[] = [
     category: "Marketplace · Web App",
     desc: "Marketplace rental barang dengan flow listing, detail produk, checkout & simulasi pembayaran.",
     image:
-      "https://jihannabilah.vercel.app/images_project_digital_product/barangbareng.png",
+      "/images_project_digital_product/barangbareng.webp",
     tags: ["React", "UI/UX", "Marketplace", "Product Thinking"],
     live: "https://barangbareng-barengintech.vercel.app/",
     highlight: "92% task-success rate",
@@ -105,7 +111,7 @@ export const projects: Project[] = [
     category: "GIS · QGIS",
     desc: "Pengolahan data spasial, analisis buffer, service area, dan pemetaan kerawanan untuk pembacaan wilayah.",
     image:
-      "https://jihannabilah.vercel.app/images_projects_gis_analyst/layout_servicesarea_umbulharjo.png",
+      "/images_projects_gis_analyst/layout_servicesarea_umbulharjo.webp",
     tags: ["QGIS", "Spatial Analysis", "Buffer Analysis", "Cartography"],
     icon: MapIcon,
     caseStudy: {
@@ -131,34 +137,34 @@ export const projects: Project[] = [
     category: "Data Mining · NLP",
     desc: "Analisis 2.882 ulasan Tokopedia untuk memahami distribusi rating, tren harian, kata kunci, sentimen, dan performa klasifikasi Naive Bayes.",
     image:
-      "/images_projects_data_analyst/Tokopedia_Text_Mining/Tokopedia_Text_Mining.png",
+      "/images_projects_data_analyst/Tokopedia_Text_Mining/Tokopedia_Text_Mining.webp",
     tags: ["Python", "Text Mining", "Sentiment Analysis", "Naive Bayes"],
     live: "https://github.com/Jihanablh/textmining_tokopedia/tree/main",
     linkLabel: "View GitHub",
     highlight: "61% positive sentiment · 91.0% accuracy",
     gallery: [
       {
-        src: "/images_projects_data_analyst/Tokopedia_Text_Mining/Tokopedia_Text_Mining 1.png",
+        src: "/images_projects_data_analyst/Tokopedia_Text_Mining/Tokopedia_Text_Mining 1.webp",
         alt: "Distribusi rating ulasan Tokopedia",
         caption: "Distribusi Rating Tokopedia",
       },
       {
-        src: "/images_projects_data_analyst/Tokopedia_Text_Mining/Tokopedia_Text_Mining 2.png",
+        src: "/images_projects_data_analyst/Tokopedia_Text_Mining/Tokopedia_Text_Mining 2.webp",
         alt: "Persentase kategori sentimen ulasan Tokopedia",
         caption: "Persentase Kategori Sentimen",
       },
       {
-        src: "/images_projects_data_analyst/Tokopedia_Text_Mining/Tokopedia_Text_Mining 3.png",
+        src: "/images_projects_data_analyst/Tokopedia_Text_Mining/Tokopedia_Text_Mining 3.webp",
         alt: "Tren jumlah ulasan Tokopedia harian",
         caption: "Tren Jumlah Ulasan Harian",
       },
       {
-        src: "/images_projects_data_analyst/Tokopedia_Text_Mining/Tokopedia_Text_Mining 4.png",
+        src: "/images_projects_data_analyst/Tokopedia_Text_Mining/Tokopedia_Text_Mining 4.webp",
         alt: "Word cloud kata kunci ulasan Tokopedia",
         caption: "Word Cloud Kata Kunci",
       },
       {
-        src: "/images_projects_data_analyst/Tokopedia_Text_Mining/Confusion Matrix Tokopedia_Text_Mining.png",
+        src: "/images_projects_data_analyst/Tokopedia_Text_Mining/Confusion Matrix Tokopedia_Text_Mining.webp",
         alt: "Confusion matrix model Naive Bayes untuk sentimen Tokopedia",
         caption: "Confusion Matrix Naive Bayes",
       },
@@ -195,7 +201,7 @@ export const projects: Project[] = [
     category: "Business Analysis",
     desc: "Optimasi budget & konversi kampanye marketing GoFood — roadmap penghematan 15% via retargeting.",
     image:
-      "https://jihannabilah.vercel.app/images_projects_data_analyst/BI_Gojek/Dashboard_BI_Gojek.png",
+      "/images_projects_data_analyst/BI_Gojek/Dashboard_BI_Gojek.webp",
     tags: ["SQL", "Microsoft Excel", "Marketing Analytics", "Funnel Analysis"],
     highlight: "15% projected budget savings",
     icon: BarChart3,
@@ -222,7 +228,7 @@ export const projects: Project[] = [
     category: "Business Intelligence",
     desc: "Dashboard strategis multi-currency untuk profitabilitas ritel global & evaluasi pasar.",
     image:
-      "https://jihannabilah.vercel.app/images_projects_data_analyst/BI_Global/Dashboard_BI_Global.png",
+      "/images_projects_data_analyst/BI_Global/Dashboard_BI_Global.webp",
     tags: ["Power BI", "DAX", "Data Modeling"],
     live: "https://github.com/Jihanablh/BI_Analyst_Projects",
     icon: LineChart,
@@ -249,7 +255,7 @@ export const projects: Project[] = [
     category: "Data Analysis",
     desc: "Analisis tren penjualan & korelasi keterlambatan pengiriman terhadap rating toko.",
     image:
-      "https://jihannabilah.vercel.app/images_projects_data_analyst/BI_Ecommerce/Dashboard_BI_Ecommerce.png",
+      "/images_projects_data_analyst/BI_Ecommerce/Dashboard_BI_Ecommerce.webp",
     tags: ["Python", "Pandas", "Seaborn", "EDA"],
     live: "https://github.com/Jihanablh/BI_Analyst_Projects",
     icon: BarChart3,
@@ -276,7 +282,7 @@ export const projects: Project[] = [
     category: "People Analytics",
     desc: "Dashboard Diversity & Inclusion untuk memantau target kesetaraan & demografi karyawan.",
     image:
-      "https://jihannabilah.vercel.app/images_projects_data_analyst/BI_HR/Dashboard_BI_HR.png",
+      "/images_projects_data_analyst/BI_HR/Dashboard_BI_HR.webp",
     tags: ["Google Data Studio", "SQL", "HR Metrics", "DEI"],
     live: "https://github.com/Jihanablh/BI_Analyst_Projects",
     icon: Users,
@@ -302,7 +308,6 @@ export const projects: Project[] = [
     title: "SnapBooth Studio",
     category: "Web Application",
     desc: "Aplikasi web photo booth interaktif untuk pengambilan dan kustomisasi foto secara digital.",
-    image: "/images_project_digital_product/snapboothstudio.svg",
     tags: ["TypeScript", "React", "Web App"],
     live: "https://github.com/Jihanablh/SnapBoothStudio",
     icon: Code2,
@@ -328,7 +333,6 @@ export const projects: Project[] = [
     title: "Loyalty Point Prediction Dashboard",
     category: "Data Analysis · Predictive Modeling",
     desc: "Model prediksi nilai akhir point loyalitas pelanggan berdasarkan data historis, ditampilkan dalam dashboard web interaktif.",
-    image: "/images_projects_data_analyst/loyalty_point_dashboard.svg",
     tags: ["Python", "TypeScript", "Predictive Modeling"],
     live: "https://github.com/Jihanablh/dashboard_prediktor_point",
     icon: LineChart,
@@ -354,7 +358,6 @@ export const projects: Project[] = [
     title: "AI Workflow Automation with n8n",
     category: "Workflow Automation",
     desc: "Automasi workflow berbasis n8n untuk riset tren business analyst & data analyst, dengan pengiriman laporan otomatis via email dan Telegram.",
-    image: "/images_projects_data_analyst/workflow_n8n.svg",
     tags: ["n8n", "Workflow Automation", "AI"],
     live: "https://github.com/Jihanablh/workflowAI_n8n",
     icon: Brain,
@@ -380,7 +383,6 @@ export const projects: Project[] = [
     title: "Selenium Automation Testing — E-Commerce QA",
     category: "Quality Assurance",
     desc: "Automated testing menggunakan Selenium untuk menguji fungsionalitas website dummy e-commerce.",
-    image: "/images_projects_data_analyst/selenium_testing.svg",
     tags: ["Python", "Selenium", "QA Automation"],
     live: "https://github.com/Jihanablh/selenium_automation_test",
     icon: Code2,

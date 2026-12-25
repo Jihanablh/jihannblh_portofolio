@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
-import type { Project } from "@/data/projects";
+import { projectLinkLabel, type Project } from "@/data/projects";
 import {
   X,
   ExternalLink,
@@ -42,11 +42,9 @@ export function ProjectModal({
     if (!project) return [];
 
     const images = [
-      {
-        src: project.image,
-        alt: project.title,
-        caption: project.title,
-      },
+      ...(project.image
+        ? [{ src: project.image, alt: project.title, caption: project.title }]
+        : []),
       ...(project.gallery ?? []),
     ];
 
@@ -188,7 +186,7 @@ export function ProjectModal({
                   rel="noreferrer"
                   className="group inline-flex items-center gap-2 rounded-full bg-[var(--gradient-aurora)] px-5 py-2.5 text-sm font-semibold text-[color:var(--primary-foreground)] shadow-[var(--shadow-glow-cyan)] transition-transform hover:scale-105"
                 >
-                  {project.linkLabel ?? "Live Demo"}
+                  {projectLinkLabel(project)}
                   <ExternalLink className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                 </a>
               )}
