@@ -1111,15 +1111,6 @@ function Hero({ theme }: { theme: ThemeMode }) {
           >
             About Me
           </a>
-          <a
-            href="/CV_Jihan_Nabilah_Rahman.pdf"
-            target="_blank"
-            rel="noreferrer"
-            download="CV_Jihan_Nabilah_Rahman.pdf"
-            className="inline-flex items-center gap-2 rounded-full glass px-6 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-white/10"
-          >
-            <FileText className="h-4 w-4" /> Download CV
-          </a>
         </motion.div>
 
         <motion.div
@@ -1992,15 +1983,6 @@ function Contact() {
                 Analytics. Ayo ngobrol soal projek, magang, atau kolaborasi.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
-                <a
-                  href="/CV_Jihan_Nabilah_Rahman.pdf"
-                  target="_blank"
-                  rel="noreferrer"
-                  download="CV_Jihan_Nabilah_Rahman.pdf"
-                  className="group inline-flex items-center gap-2 rounded-full bg-[var(--gradient-aurora)] px-6 py-3 text-sm font-semibold text-white shadow-[var(--shadow-glow-cyan)] transition-transform hover:scale-105 [.theme-pink_&]:text-neutral-950"
-                >
-                  <FileText className="h-4 w-4" /> Download CV
-                </a>
                 <a
                   href={contactLinks.email}
                   className="group inline-flex items-center gap-2 rounded-full bg-[var(--gradient-aurora)] px-6 py-3 text-sm font-semibold text-white shadow-[var(--shadow-glow-magenta)] [.theme-pink_&]:text-neutral-950 transition-transform hover:scale-105"
