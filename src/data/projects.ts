@@ -33,7 +33,7 @@ export type Project = {
   title: string;
   category: string;
   desc: string;
-  image?: string;
+  image: string;
   tags: string[];
   live?: string;
   linkLabel?: string;
@@ -374,6 +374,7 @@ export const projects: Project[] = [
     title: "AI Workflow Automation with n8n",
     category: "Workflow Automation",
     desc: "n8n-based workflow automation for researching business analyst and data analyst trends, with reports sent automatically by email and Telegram.",
+    image: "/images_projects_automation/n8n-workflow.webp",
     tags: ["n8n", "Workflow Automation", "AI"],
     live: "https://github.com/Jihanablh/workflowAI_n8n",
     icon: Brain,
@@ -400,6 +401,7 @@ export const projects: Project[] = [
     title: "Selenium Automation Testing — E-Commerce QA",
     category: "Quality Assurance",
     desc: "Automated testing with Selenium to verify the functionality of a dummy e-commerce website.",
+    image: "/images_projects_automation/selenium-tests.webp",
     tags: ["Python", "Selenium", "QA Automation"],
     live: "https://github.com/Jihanablh/selenium_automation_test",
     icon: Code2,

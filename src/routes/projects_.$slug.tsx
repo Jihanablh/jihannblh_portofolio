@@ -17,10 +17,8 @@ export const Route = createFileRoute("/projects_/$slug")({
       `${project.title} — Jihan Nabilah Rahman`,
       project.desc,
     );
-    if (project.image) {
-      const image = new URL(encodeURI(project.image), siteUrl).href;
-      head.meta.push({ property: "og:image", content: image });
-    }
+    const image = new URL(encodeURI(project.image), siteUrl).href;
+    head.meta.push({ property: "og:image", content: image });
     return head;
   },
   component: ProjectRoute,

@@ -61,10 +61,21 @@ const PALETTES: Record<Hero3DTheme, Palette> = {
   },
 };
 
+const BODY_RADIUS = 1.15;
+
+/** Keeps an eye resting on the round body wherever it looks, however far it is closed. */
+function placeEye(eye: THREE.Group | null, x: number, y: number, open: number) {
+  if (!eye) return;
+  eye.position.set(x, y, Math.sqrt(BODY_RADIUS ** 2 - x * x - y * y) - 0.05);
+  eye.scale.y = open;
+  // The highlights would show as specks on a closed eye.
+  eye.children.slice(1).forEach((highlight) => (highlight.visible = open > 0.5));
+}
+
 // Children replace the default waving arms and move along with the body.
 function Blob({ palette, children }: { palette: Palette; children?: ReactNode }) {
   const group = useRef<THREE.Group>(null);
-  const body = useRef<THREE.Mesh>(null);
+  const body = useRef<THREE.Group>(null);
   const leftEye = useRef<THREE.Group>(null);
   const rightEye = useRef<THREE.Group>(null);
   const leftArm = useRef<THREE.Group>(null);
@@ -72,7 +83,7 @@ function Blob({ palette, children }: { palette: Palette; children?: ReactNode })
   const { pointer } = useThree();
   const blinkRef = useRef({ next: 2.5, closing: false, t: 0 });
 
-  useFrame((s) => {
+  useFrame((s, delta) => {
     const t = s.clock.elapsedTime;
     const blink = blinkRef.current;
 
@@ -84,7 +95,7 @@ function Blob({ palette, children }: { palette: Palette; children?: ReactNode })
       blink.next = t + 2.5 + Math.random() * 3;
     }
     if (blink.closing) {
-      blink.t += s.clock.getDelta() * 8;
+      blink.t += Math.min(delta, 0.1) * 6;
       if (blink.t >= 1) blink.closing = false;
     }
     const eyeScaleY = blink.closing ? Math.max(0.08, 1 - Math.sin(blink.t * Math.PI)) : 1;
@@ -100,18 +111,10 @@ function Blob({ palette, children }: { palette: Palette; children?: ReactNode })
       body.current.scale.set(1 / squash, squash, 1 / squash);
     }
 
-    const lookX = pointer.x * 0.12;
-    const lookY = pointer.y * 0.08;
-    if (leftEye.current) {
-      leftEye.current.position.x = -0.32 + lookX;
-      leftEye.current.position.y = 0.2 + lookY;
-      leftEye.current.scale.y = eyeScaleY;
-    }
-    if (rightEye.current) {
-      rightEye.current.position.x = 0.32 + lookX;
-      rightEye.current.position.y = 0.2 + lookY;
-      rightEye.current.scale.y = eyeScaleY;
-    }
+    const lookX = pointer.x * 0.07;
+    const lookY = pointer.y * 0.045;
+    placeEye(leftEye.current, -0.32 + lookX, 0.2 + lookY, eyeScaleY);
+    placeEye(rightEye.current, 0.32 + lookX, 0.2 + lookY, eyeScaleY);
 
     const wave = Math.sin(t * 3) * 0.35;
     if (leftArm.current) leftArm.current.rotation.z = 0.4 + wave * 0.5;
@@ -120,16 +123,65 @@ function Blob({ palette, children }: { palette: Palette; children?: ReactNode })
 
   return (
     <group ref={group} position={[0, 0, 0]}>
-      <mesh ref={body} castShadow receiveShadow>
-        <sphereGeometry args={[1.15, 64, 64]} />
-        <meshStandardMaterial
-          color={palette.body}
-          roughness={0.28}
-          metalness={0.04}
-          emissive={palette.bodyEmissive}
-          emissiveIntensity={0.18}
-        />
-      </mesh>
+      {/* The face squashes with the body, so the body never swallows the eyes. */}
+      <group ref={body}>
+        <mesh castShadow receiveShadow>
+          <sphereGeometry args={[BODY_RADIUS, 64, 64]} />
+          <meshStandardMaterial
+            color={palette.body}
+            roughness={0.28}
+            metalness={0.04}
+            emissive={palette.bodyEmissive}
+            emissiveIntensity={0.18}
+          />
+        </mesh>
+
+        {/* Blush */}
+        <mesh position={[-0.6, -0.02, 1.05]} rotation={[0, -0.52, 0]}>
+          <circleGeometry args={[0.16, 32]} />
+          <meshBasicMaterial color={palette.cheek} transparent opacity={0.65} />
+        </mesh>
+        <mesh position={[0.6, -0.02, 1.05]} rotation={[0, 0.52, 0]}>
+          <circleGeometry args={[0.16, 32]} />
+          <meshBasicMaterial color={palette.cheek} transparent opacity={0.65} />
+        </mesh>
+
+        {/* Eyes */}
+        <group ref={leftEye} position={[-0.32, 0.2, 1.02]}>
+          <mesh>
+            <sphereGeometry args={[0.1, 24, 24]} />
+            <meshBasicMaterial color={palette.eye} />
+          </mesh>
+          <mesh position={[0.03, 0.04, 0.06]}>
+            <sphereGeometry args={[0.035, 16, 16]} />
+            <meshBasicMaterial color="#ffffff" />
+          </mesh>
+          <mesh position={[-0.02, -0.02, 0.07]}>
+            <sphereGeometry args={[0.015, 12, 12]} />
+            <meshBasicMaterial color="#ffffff" transparent opacity={0.6} />
+          </mesh>
+        </group>
+        <group ref={rightEye} position={[0.32, 0.2, 1.02]}>
+          <mesh>
+            <sphereGeometry args={[0.1, 24, 24]} />
+            <meshBasicMaterial color={palette.eye} />
+          </mesh>
+          <mesh position={[0.03, 0.04, 0.06]}>
+            <sphereGeometry args={[0.035, 16, 16]} />
+            <meshBasicMaterial color="#ffffff" />
+          </mesh>
+          <mesh position={[-0.02, -0.02, 0.07]}>
+            <sphereGeometry args={[0.015, 12, 12]} />
+            <meshBasicMaterial color="#ffffff" transparent opacity={0.6} />
+          </mesh>
+        </group>
+
+        {/* Happy smile */}
+        <mesh position={[0, 0.02, 1.2]} rotation={[0.05, 0, Math.PI]}>
+          <torusGeometry args={[0.1, 0.02, 12, 24, Math.PI]} />
+          <meshBasicMaterial color={palette.eye} />
+        </mesh>
+      </group>
 
       {/* Cute ears */}
       <mesh position={[-0.72, 0.95, 0.35]} rotation={[0.2, -0.3, -0.4]}>
@@ -147,52 +199,6 @@ function Blob({ palette, children }: { palette: Palette; children?: ReactNode })
       <mesh position={[0.72, 0.98, 0.48]} rotation={[0.2, 0.3, 0.4]}>
         <sphereGeometry args={[0.14, 16, 16]} />
         <meshStandardMaterial color={palette.cheek} roughness={0.4} transparent opacity={0.7} />
-      </mesh>
-
-      {/* Blush */}
-      <mesh position={[-0.6, -0.02, 1.05]} rotation={[0, -0.52, 0]}>
-        <circleGeometry args={[0.16, 32]} />
-        <meshBasicMaterial color={palette.cheek} transparent opacity={0.65} />
-      </mesh>
-      <mesh position={[0.6, -0.02, 1.05]} rotation={[0, 0.52, 0]}>
-        <circleGeometry args={[0.16, 32]} />
-        <meshBasicMaterial color={palette.cheek} transparent opacity={0.65} />
-      </mesh>
-
-      {/* Eyes */}
-      <group ref={leftEye} position={[-0.32, 0.2, 1.02]}>
-        <mesh>
-          <sphereGeometry args={[0.1, 24, 24]} />
-          <meshBasicMaterial color={palette.eye} />
-        </mesh>
-        <mesh position={[0.03, 0.04, 0.06]}>
-          <sphereGeometry args={[0.035, 16, 16]} />
-          <meshBasicMaterial color="#ffffff" />
-        </mesh>
-        <mesh position={[-0.02, -0.02, 0.07]}>
-          <sphereGeometry args={[0.015, 12, 12]} />
-          <meshBasicMaterial color="#ffffff" transparent opacity={0.6} />
-        </mesh>
-      </group>
-      <group ref={rightEye} position={[0.32, 0.2, 1.02]}>
-        <mesh>
-          <sphereGeometry args={[0.1, 24, 24]} />
-          <meshBasicMaterial color={palette.eye} />
-        </mesh>
-        <mesh position={[0.03, 0.04, 0.06]}>
-          <sphereGeometry args={[0.035, 16, 16]} />
-          <meshBasicMaterial color="#ffffff" />
-        </mesh>
-        <mesh position={[-0.02, -0.02, 0.07]}>
-          <sphereGeometry args={[0.015, 12, 12]} />
-          <meshBasicMaterial color="#ffffff" transparent opacity={0.6} />
-        </mesh>
-      </group>
-
-      {/* Happy smile */}
-      <mesh position={[0, 0.02, 1.2]} rotation={[0.05, 0, Math.PI]}>
-        <torusGeometry args={[0.1, 0.02, 12, 24, Math.PI]} />
-        <meshBasicMaterial color={palette.eye} />
       </mesh>
 
       {children ?? (

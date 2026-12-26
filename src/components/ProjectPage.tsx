@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { ArrowLeft, ArrowRight, ExternalLink, Lightbulb, TrendingUp } from "lucide-react";
 import { ChipList } from "@/components/DetailDialog";
 import { ImageStage } from "@/components/ImageStage";
-import { PageShell, ProjectVisual } from "@/components/Portfolio";
+import { PageShell } from "@/components/Portfolio";
 import { projectLinkLabel, projects, type Project } from "@/data/projects";
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
@@ -36,7 +36,7 @@ function Approach({ text }: { text: string }) {
 export function ProjectPage({ project }: { project: Project }) {
   const cs = project.caseStudy;
   const images = [
-    ...(project.image ? [{ src: project.image, alt: project.title, caption: "Overview" }] : []),
+    { src: project.image, alt: project.title, caption: "Overview" },
     ...(project.gallery ?? []),
   ];
   const position = projects.indexOf(project);
@@ -78,13 +78,7 @@ export function ProjectPage({ project }: { project: Project }) {
         </header>
 
         <div className="mt-10">
-          {images.length > 0 ? (
-            <ImageStage key={project.slug} images={images} aspect="aspect-[16/9] max-h-[70dvh]" />
-          ) : (
-            <div className="relative h-56 overflow-hidden rounded-2xl border border-border sm:h-72">
-              <ProjectVisual p={project} />
-            </div>
-          )}
+          <ImageStage key={project.slug} images={images} aspect="aspect-[16/9] max-h-[70dvh]" />
         </div>
 
         <div className="mt-14 grid gap-12 lg:grid-cols-[1fr_19rem] lg:gap-16">

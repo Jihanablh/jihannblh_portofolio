@@ -25,14 +25,11 @@ import {
   BadgeCheck,
   type LucideIcon,
   AppWindow,
-  Bot,
   Check,
   ChevronDown,
   Copy,
   FileSpreadsheet,
-  Globe,
   LineChart,
-  Send,
   Table2,
   Workflow,
   Award,
@@ -1592,56 +1589,14 @@ export function CertificatesPage() {
   );
 }
 
-const projectFlows: Record<
-  string,
-  { label: string; icon?: LucideIcon; brand?: keyof typeof brandIcons }[]
-> = {
-  "workflow-ai-n8n": [
-    { label: "Telegram", icon: Send },
-    { label: "AI Agent", icon: Bot },
-    { label: "Google Sheets", icon: FileSpreadsheet },
-    { label: "Gmail", icon: Mail },
-  ],
-  "selenium-automation-testing": [
-    { label: "Pytest", brand: "python" },
-    { label: "Selenium", brand: "selenium" },
-    { label: "LambdaTest", icon: Globe },
-    { label: "Test results", icon: Check },
-  ],
-};
-
-export function ProjectVisual({ p }: { p: Project }) {
-  if (p.image) {
-    return (
-      <img
-        src={p.image}
-        alt={p.title}
-        className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
-        loading="lazy"
-      />
-    );
-  }
-  const flow = projectFlows[p.slug] ?? [];
+function ProjectVisual({ p }: { p: Project }) {
   return (
-    <div className="absolute inset-0 grid place-items-center bg-gradient-to-br from-cyan/20 via-violet/15 to-magenta/20 grid-bg">
-      <div className="relative grid w-full grid-cols-4 px-3">
-        <span className="absolute left-[14%] right-[14%] top-5 h-0.5 bg-foreground/30" />
-        {flow.map((n) => (
-          <span key={n.label} className="relative flex flex-col items-center gap-2 text-center">
-            <span className="grid h-10 w-10 place-items-center rounded-xl border border-border bg-background text-cyan">
-              {n.brand ? (
-                <BrandIcon name={n.brand} className="h-5 w-5" />
-              ) : (
-                n.icon && <n.icon className="h-5 w-5" />
-              )}
-            </span>
-            <span className="text-[13px] font-medium leading-tight text-foreground/85">
-              {n.label}
-            </span>
-          </span>
-        ))}
-      </div>
-    </div>
+    <img
+      src={p.image}
+      alt={p.title}
+      className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+      loading="lazy"
+    />
   );
 }
 
