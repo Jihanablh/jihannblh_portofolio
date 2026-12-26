@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { X, type LucideIcon } from "lucide-react";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 
-/** Shared frame for the project and certificate pop-ups. */
+/** Frame for the certificate pop-up. */
 export function DetailDialog({
   open,
   onClose,

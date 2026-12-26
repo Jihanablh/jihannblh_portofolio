@@ -342,7 +342,7 @@ export const projects: Project[] = [
     },
   },
   {
-    slug: "prediksi-nilai-mahasiswa",
+    slug: "student-grade-prediction",
     group: "Data & BI",
     title: "Student Grade Prediction",
     category: "Data Analysis · Forecasting",

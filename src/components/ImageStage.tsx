@@ -6,7 +6,7 @@ export type StageImage = { src: string; alt: string; caption?: string };
 const roundButton =
   "grid h-10 w-10 place-items-center rounded-full border border-border bg-background/90 text-foreground transition-colors hover:bg-background";
 
-/** Image viewer used inside the detail dialogs: arrows, thumbnails, and zoom. */
+/** Image viewer used on project pages and in the certificate dialog: arrows, thumbnails, and zoom. */
 export function ImageStage({ images, aspect }: { images: StageImage[]; aspect: string }) {
   const [index, setIndex] = useState(0);
   const [zoomed, setZoomed] = useState(false);
@@ -21,7 +21,12 @@ export function ImageStage({ images, aspect }: { images: StageImage[]; aspect: s
       setZoomed(false);
     };
     window.addEventListener("keydown", onKey, true);
-    return () => window.removeEventListener("keydown", onKey, true);
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKey, true);
+      document.body.style.overflow = overflow;
+    };
   }, [zoomed]);
 
   if (!image) return null;
@@ -97,8 +102,8 @@ export function ImageStage({ images, aspect }: { images: StageImage[]; aspect: s
       )}
 
       {zoomed && (
-        // The dialog is transformed, so "fixed" fills the dialog rather than the page.
-        <div className="fixed inset-0 z-30 overflow-auto bg-background">
+        // Fills the page, or only the dialog when shown in one (dialogs are transformed).
+        <div className="fixed inset-0 z-50 overflow-auto bg-background">
           <button
             type="button"
             onClick={() => setZoomed(false)}

@@ -101,10 +101,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   errorComponent: ErrorComponent,
 });
 
+// Applies the saved theme before the first paint, so light mode never flashes black.
+// "pink" is what returning visitors may still have saved from the old light theme.
+const themeScript = `try{if(/^(light|pink)$/.test(localStorage.getItem("hero-theme")))document.documentElement.classList.add("theme-light")}catch{}`;
+
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <HeadContent />
       </head>
       <body>

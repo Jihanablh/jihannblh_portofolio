@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { useEffect, useState, type MouseEvent, type ReactNode } from "react";
+import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import {
   ArrowRight,
@@ -43,7 +43,6 @@ import {
 } from "lucide-react";
 import Hero3D, { WavingBear, type Hero3DTheme } from "@/components/Hero3D";
 import { Reveal } from "@/components/Reveal";
-import { ProjectModal } from "@/components/ProjectModal";
 import { ChipList, DetailDialog } from "@/components/DetailDialog";
 import { ImageStage } from "@/components/ImageStage";
 import { DialogTitle } from "@/components/ui/dialog";
@@ -827,29 +826,27 @@ type CertificateItem = {
 
 type ThemeMode = Hero3DTheme;
 
-// "pink" is what returning visitors may still have saved from the old light theme.
-const isLightTheme = (saved: string | null) => saved === "light" || saved === "pink";
+// The class on <html> is the source of truth; an inline script in __root.tsx sets it before paint.
+const themeListeners = new Set<() => void>();
+const readTheme = (): ThemeMode =>
+  document.documentElement.classList.contains("theme-light") ? "light" : "dark";
 
-function useTheme(): [ThemeMode, (m: ThemeMode) => void] {
-  const [theme, setThemeState] = useState<ThemeMode>(() =>
-    typeof document !== "undefined" && document.documentElement.classList.contains("theme-light")
-      ? "light"
-      : "dark",
-  );
-  useEffect(() => {
-    setThemeState(isLightTheme(localStorage.getItem("hero-theme")) ? "light" : "dark");
-  }, []);
-  useEffect(() => {
-    document.documentElement.classList.toggle("theme-light", theme === "light");
-  }, [theme]);
-  const setTheme = (m: ThemeMode) => {
-    setThemeState(m);
-    localStorage.setItem("hero-theme", m);
+function subscribeTheme(listener: () => void) {
+  themeListeners.add(listener);
+  return () => {
+    themeListeners.delete(listener);
   };
-  return [theme, setTheme];
 }
 
-function ThemeToggle({ theme, setTheme }: { theme: ThemeMode; setTheme: (m: ThemeMode) => void }) {
+function setTheme(theme: ThemeMode) {
+  localStorage.setItem("hero-theme", theme);
+  document.documentElement.classList.toggle("theme-light", theme === "light");
+  themeListeners.forEach((listener) => listener());
+}
+
+const useTheme = () => useSyncExternalStore(subscribeTheme, readTheme, (): ThemeMode => "dark");
+
+function ThemeToggle({ theme }: { theme: ThemeMode }) {
   const next = theme === "light" ? "dark" : "light";
   const Icon = theme === "light" ? Sun : Moon;
   return (
@@ -890,20 +887,10 @@ function BearLogo() {
   );
 }
 
-function Nav({
-  theme,
-  setTheme,
-  page,
-}: {
-  theme: ThemeMode;
-  setTheme: (m: ThemeMode) => void;
-  page: PageId;
-}) {
+function Nav({ theme, page }: { theme: ThemeMode; page: PageId }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const active = page;
-  // Every page ends with the contact section, so stay on the current page.
-  const contactPage = page === "home" ? "/" : (`/${page}` as const);
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
     onScroll();
@@ -964,9 +951,10 @@ function Nav({
             })}
           </div>
           <div className="flex items-center justify-end gap-2">
-            <ThemeToggle theme={theme} setTheme={setTheme} />
+            <ThemeToggle theme={theme} />
             <Link
-              to={contactPage}
+              // Every page ends with the contact section, so stay on the current page.
+              to="."
               hash="contact"
               className="hidden h-10 items-center rounded-full bg-[image:var(--gradient-aurora)] px-5 text-[15px] font-semibold text-neutral-950 shadow-[var(--shadow-glow-cyan)] transition-transform hover:scale-[1.03] sm:inline-flex"
             >
@@ -1007,7 +995,8 @@ function Nav({
               </Link>
             ))}
             <Link
-              to={contactPage}
+              // Every page ends with the contact section, so stay on the current page.
+              to="."
               hash="contact"
               onClick={() => setMobileOpen(false)}
               className="mt-2 rounded-full bg-[image:var(--gradient-aurora)] px-4 py-3 text-center text-sm font-semibold text-neutral-950"
@@ -1621,7 +1610,7 @@ const projectFlows: Record<
   ],
 };
 
-function ProjectVisual({ p }: { p: Project }) {
+export function ProjectVisual({ p }: { p: Project }) {
   if (p.image) {
     return (
       <img
@@ -1669,12 +1658,12 @@ function BrowserFrame({ children }: { children: ReactNode }) {
   );
 }
 
-function ProjectShowcase({ p, index, onOpen }: { p: Project; index: number; onOpen: () => void }) {
+function ProjectShowcase({ p, index }: { p: Project; index: number }) {
   return (
     <article className="group relative grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
-      <button
-        type="button"
-        onClick={onOpen}
+      <Link
+        to="/projects/$slug"
+        params={{ slug: p.slug }}
         aria-label={`Open case study: ${p.title}`}
         className={`relative block w-full text-left lg:col-span-7 ${index % 2 ? "lg:order-2" : ""}`}
       >
@@ -1686,7 +1675,7 @@ function ProjectShowcase({ p, index, onOpen }: { p: Project; index: number; onOp
             </span>
           </BrowserFrame>
         </span>
-      </button>
+      </Link>
       <div className="lg:col-span-5">
         <div className="flex items-center gap-3 text-sm text-muted-foreground">
           <span className="font-display text-5xl font-bold text-aurora">0{index + 1}</span>
@@ -1703,13 +1692,13 @@ function ProjectShowcase({ p, index, onOpen }: { p: Project; index: number; onOp
         )}
         <div className="mt-5 text-sm text-muted-foreground">{p.tags.slice(0, 3).join(" · ")}</div>
         <div className="mt-7 flex flex-wrap gap-3">
-          <button
-            type="button"
-            onClick={onOpen}
+          <Link
+            to="/projects/$slug"
+            params={{ slug: p.slug }}
             className="inline-flex items-center gap-2 rounded-full bg-[image:var(--gradient-aurora)] px-5 py-2.5 text-sm font-semibold text-neutral-950 transition-transform hover:scale-105"
           >
             <Eye className="h-4 w-4" /> Case Study
-          </button>
+          </Link>
           {p.live && (
             <a
               href={p.live}
@@ -1726,12 +1715,12 @@ function ProjectShowcase({ p, index, onOpen }: { p: Project; index: number; onOp
   );
 }
 
-function ProjectCard({ p, onOpen }: { p: Project; onOpen: () => void }) {
+function ProjectCard({ p }: { p: Project }) {
   const highlight = p.highlight;
 
   return (
     <div className="group relative flex h-full flex-col overflow-hidden rounded-3xl glass-strong transition-all hover:-translate-y-2 hover:border-cyan/30 hover:shadow-[0_0_40px_-8px_rgb(122_167_255/0.35)]">
-      <button onClick={onOpen} className="block w-full text-left">
+      <Link to="/projects/$slug" params={{ slug: p.slug }} className="block w-full text-left">
         <div className="relative aspect-[16/10] overflow-hidden">
           <ProjectVisual p={p} />
           <div className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-border bg-background/90 px-3 py-1.5 text-[13px] font-medium">
@@ -1760,20 +1749,20 @@ function ProjectCard({ p, onOpen }: { p: Project; onOpen: () => void }) {
             ))}
           </div>
         </div>
-      </button>
+      </Link>
       <div className="mt-auto flex flex-wrap items-center gap-2 px-6 pb-6">
-        <button
-          onClick={onOpen}
+        <Link
+          to="/projects/$slug"
+          params={{ slug: p.slug }}
           className="inline-flex items-center gap-1.5 rounded-full bg-foreground/5 px-4 py-2 text-[13px] font-medium text-foreground/85 transition-colors hover:bg-foreground/10"
         >
           <Eye className="h-3 w-3" /> Case Study
-        </button>
+        </Link>
         {p.live && (
           <a
             href={p.live}
             target="_blank"
             rel="noreferrer"
-            onClick={(e: MouseEvent<HTMLAnchorElement>) => e.stopPropagation()}
             className="inline-flex items-center gap-1.5 rounded-full bg-[image:var(--gradient-aurora)] px-4 py-2 text-[13px] font-semibold text-neutral-950 shadow-[var(--shadow-glow-cyan)] transition-transform hover:scale-105"
           >
             {projectLinkLabel(p)} <ExternalLink className="h-3 w-3" />
@@ -1784,7 +1773,7 @@ function ProjectCard({ p, onOpen }: { p: Project; onOpen: () => void }) {
   );
 }
 
-function Projects({ onOpen }: { onOpen: (p: Project) => void }) {
+function Projects() {
   const featured = projects.find((p) => p.featured) ?? projects[0];
 
   if (!featured) return null;
@@ -1806,9 +1795,9 @@ function Projects({ onOpen }: { onOpen: (p: Project) => void }) {
         <Reveal>
           <div className="group relative overflow-hidden rounded-3xl glass-strong transition-all hover:border-cyan/30 hover:shadow-[0_0_50px_-10px_rgb(122_167_255/0.4)]">
             <div className="grid md:grid-cols-2">
-              <button
-                type="button"
-                onClick={() => onOpen(featured)}
+              <Link
+                to="/projects/$slug"
+                params={{ slug: featured.slug }}
                 className="relative block aspect-[16/11] overflow-hidden text-left md:aspect-auto"
               >
                 <img
@@ -1817,7 +1806,7 @@ function Projects({ onOpen }: { onOpen: (p: Project) => void }) {
                   className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                   loading="lazy"
                 />
-              </button>
+              </Link>
               <div className="relative p-8 md:p-12">
                 <div className="inline-flex items-center gap-2 rounded-full bg-cyan/10 px-3 py-1 text-[13px] font-medium text-cyan">
                   <Sparkles className="h-3 w-3" /> Best Project · Featured Case Study
@@ -1859,13 +1848,13 @@ function Projects({ onOpen }: { onOpen: (p: Project) => void }) {
                   ))}
                 </div>
                 <div className="mt-6 flex flex-wrap gap-2">
-                  <button
-                    type="button"
-                    onClick={() => onOpen(featured)}
+                  <Link
+                    to="/projects/$slug"
+                    params={{ slug: featured.slug }}
                     className="inline-flex items-center gap-2 rounded-full glass px-5 py-2.5 text-sm font-semibold transition-colors hover:bg-foreground/10"
                   >
                     <Eye className="h-4 w-4" /> Open Case Study
-                  </button>
+                  </Link>
                   {featured.live && (
                     <a
                       href={featured.live}
@@ -1885,7 +1874,7 @@ function Projects({ onOpen }: { onOpen: (p: Project) => void }) {
         <div id="project-grid" className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {selected.map((p, i) => (
             <Reveal key={p.slug} delay={i * 0.06} className="h-full">
-              <ProjectCard p={p} onOpen={() => onOpen(p)} />
+              <ProjectCard p={p} />
             </Reveal>
           ))}
         </div>
@@ -1897,7 +1886,6 @@ function Projects({ onOpen }: { onOpen: (p: Project) => void }) {
 }
 
 export function ProjectsPage() {
-  const [openProject, setOpenProject] = useState<Project | null>(null);
   const [group, setGroup] = useState<"All" | ProjectGroup>("All");
   const mainSlugs = ["webgis-yogyakarta", ...homeProjectSlugs];
   const main = projects.filter((p) => mainSlugs.includes(p.slug));
@@ -1916,7 +1904,7 @@ export function ProjectsPage() {
           <div className="space-y-24">
             {main.map((p, i) => (
               <Reveal key={p.slug}>
-                <ProjectShowcase p={p} index={i} onOpen={() => setOpenProject(p)} />
+                <ProjectShowcase p={p} index={i} />
               </Reveal>
             ))}
           </div>
@@ -1944,10 +1932,10 @@ export function ProjectsPage() {
             {others
               .filter((p) => group === "All" || p.group === group)
               .map((p) => (
-                <button
+                <Link
                   key={p.slug}
-                  type="button"
-                  onClick={() => setOpenProject(p)}
+                  to="/projects/$slug"
+                  params={{ slug: p.slug }}
                   className="group flex h-full flex-col overflow-hidden rounded-2xl glass-strong text-left transition-all hover:-translate-y-1 hover:border-cyan/30"
                 >
                   <span className="relative block aspect-[16/11] w-full overflow-hidden border-b border-border">
@@ -1963,16 +1951,11 @@ export function ProjectsPage() {
                       <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                     </span>
                   </span>
-                </button>
+                </Link>
               ))}
           </div>
         </div>
       </section>
-      <ProjectModal
-        project={openProject}
-        open={!!openProject}
-        onClose={() => setOpenProject(null)}
-      />
     </PageShell>
   );
 }
@@ -2159,12 +2142,12 @@ function Contact() {
   );
 }
 
-function PageShell({ page, children }: { page: PageId; children: ReactNode }) {
-  const [theme, setTheme] = useTheme();
+export function PageShell({ page, children }: { page: PageId; children: ReactNode }) {
+  const theme = useTheme();
 
   return (
     <main className="relative min-h-screen bg-background text-foreground">
-      <Nav theme={theme} setTheme={setTheme} page={page} />
+      <Nav theme={theme} page={page} />
       {page === "home" && <Hero theme={theme} />}
       {children}
       <Contact />
@@ -2173,18 +2156,11 @@ function PageShell({ page, children }: { page: PageId; children: ReactNode }) {
 }
 
 export function HomePage() {
-  const [openProject, setOpenProject] = useState<Project | null>(null);
-
   return (
     <PageShell page="home">
       <About />
-      <Projects onOpen={setOpenProject} />
+      <Projects />
       <Skills />
-      <ProjectModal
-        project={openProject}
-        open={!!openProject}
-        onClose={() => setOpenProject(null)}
-      />
     </PageShell>
   );
 }
